@@ -180,7 +180,7 @@ Say this too, or you'll oversell it:
 2. **Sweep `max_len`** in the `reserve_max` case: utilization is roughly `mean_len / max_len`, so a client library that defaults `max_tokens=4096` costs you a specific, computable amount of GPU memory. Quantify it — it's a great "we changed one default and got 2× throughput" story.
 3. **Implement `BlockPool` + block tables** in your Phase-3 engine ([lesson 9](09-build-paged-kv-and-quant-bench.md) does this properly): allocate per block, free on eviction, and report the pool's utilization in `/metrics`.
 4. **Add copy-on-write** and serve `n=4` parallel samples of one prompt. Measure the memory saving versus four independent sequences; predict it first from `prompt_len / total_len`.
-5. **Read `block_manager.py` with your own implementation open** and list five things vLLM handles that yours doesn't (watermark, swapping, sliding-window blocks, prefix hashing, block-table tensors for the kernel). That list is your Phase 5 reading plan.
+5. **Read `vllm/v1/core/kv_cache_manager.py` and `block_pool.py` with your own implementation open** and list five things vLLM handles that yours doesn't (watermark, preemption, sliding-window/hybrid blocks, prefix hashing, block-table tensors for the kernel). That list is your Phase 5 reading plan.
 
 ---
 

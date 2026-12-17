@@ -41,7 +41,7 @@ By the end you'll be able to draw the exact tensor shapes flowing through an att
 
 1. **Draw the shapes.** For lessons 2-5, keep a scratch page and write the shape of every tensor as it flows. If you can't write the shape, you don't understand the step yet. The Phase-1 self-check is literally "draw the shapes from memory."
 2. **Run the snippets.** Every lesson has small NumPy/PyTorch snippets. Type and run them on tiny inputs (seq_len=4, d_model=8) so you can print and inspect full tensors.
-3. **Do the build (lesson 9).** Reimplementing GPT-2's forward pass is the single best way to internalize this phase, and it's a strong portfolio piece.
+3. **Do the build (lesson 9).** Reimplementing GPT-2's forward pass is the warm-up. Then do the real thing: **spine milestone [M1](../../ENGINE.md#m1--forward-pass-and-kv-cache-by-hand-phase-1)** — the same by-hand forward pass and KV-cache for the anchor model, Qwen3-0.6B (RMSNorm, RoPE, QK-norm, GQA, SwiGLU), passing a token-for-token correctness gate.
 4. **Produce the exit artifact (lesson 10).** No artifact = phase not finished.
 
 **Time budget:** 1-2 weeks part-time. Lessons 2 (attention) and 5 (KV-cache) are the load-bearing ones — go slow there. Lesson 8 is where it all pays off with real numbers.

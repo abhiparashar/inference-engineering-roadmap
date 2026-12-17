@@ -2,6 +2,8 @@
 
 > **Proof obligation:** that you understand the serving loop well enough to rebuild its core — continuous batching, block-based KV management, prefix reuse, streaming API — and that you can explain, with profiler evidence, exactly why a production engine is still faster than yours.
 
+> **If you followed [`ENGINE.md`](../../ENGINE.md), you have already built most of this** across M1-M8 on Qwen3. This capstone is M10: harden `my-engine` against the acceptance bar below — don't start a new repo.
+
 This is a **brief, not a build guide**. The mechanics live in [Phase 3 lessons 4-6](../phase-3/04-continuous-batching.md), [Phase 4 lessons 4-6](../phase-4/04-kv-cache-optimization.md), and [Phase 5 lessons 2, 9](../phase-5/02-vllm-architecture.md); the discipline lives in [lesson 2](02-engineering-standards.md). What follows is the scope, the bar, and the specific ways this project goes wrong.
 
 ---

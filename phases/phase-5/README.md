@@ -104,6 +104,8 @@ You're done when you can, without notes:
 
 - **[09 — Framework shootout](../../projects/README.md)** (small): the same model on two frameworks, the *same* Phase-3 harness, leveled configs, one report. **This is the Phase 5 exit artifact.**
 - **[10 — Triton ensemble pipeline](../../projects/README.md)** (large): a real multi-stage pipeline served as one ensemble with per-stage dynamic batching and a per-stage latency budget.
+- **Spine milestone [M5](../../ENGINE.md#m5--meet-the-masters-phase-5)**: `my-engine` vs vLLM vs SGLang on the same harness, with a profiled gap decomposition. Read nano-vllm and vLLM V1 in [`READING-LOG.md`](../../READING-LOG.md) order.
+- **OSS gate (required to exit this phase)**: a PR or minimal bug reproduction with profiler evidence posted to vLLM, SGLang, llama.cpp, or nano-vllm ([`resources/README.md`](../../resources/README.md#your-first-oss-contribution-the-real-top-1-differentiator)).
 
 ---
 

@@ -100,7 +100,7 @@ Two conclusions that decide whether this phase pays off:
 
 ## Projects that belong to this phase
 
-- **[18 — nano-vLLM](../../projects/README.md)** ([brief](03-capstone-nano-vllm.md))
+- **[18 — nano-vLLM](../../projects/README.md)** ([brief](03-capstone-nano-vllm.md)) — **required**, and it is `my-engine` at [M10](../../ENGINE.md#m10--capstone-phase-10), hardened to this brief's bar, not a fresh start. Not done until your upstream fix is merged.
 - **[19 — Multi-modal production pipeline](../../projects/README.md)** ([brief](04-capstone-multimodal-pipeline.md))
 - **[20 — Cost-optimization case study](../../projects/README.md)** ([brief](05-capstone-cost-optimization.md))
 - **[21 — Production-grade RAG service](../../projects/README.md)** ([brief](07-capstone-production-rag.md))

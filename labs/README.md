@@ -2,7 +2,7 @@
 
 These are bite-sized, code-reading + doing exercises. Unlike the projects (which are builds), a lab is "go read this exact file in this exact real codebase, run something, and answer a concrete question." This is how you build the instinct to navigate unfamiliar production codebases fast — a core top-1% skill that pure tutorials never teach.
 
-Do these *alongside* the matching phase in [`ROADMAP.md`](../ROADMAP.md), not instead of the projects.
+Do these *alongside* the matching phase in [`ROADMAP.md`](../ROADMAP.md), not instead of the projects. For the daily, ordered version of this habit (nano-vllm → vLLM V1 → SGLang, 20 minutes a day), use [`READING-LOG.md`](../READING-LOG.md).
 
 ---
 
@@ -21,12 +21,12 @@ Do these *alongside* the matching phase in [`ROADMAP.md`](../ROADMAP.md), not in
 3. Read `Dao-AILab/flash-attention`'s README algorithm section. Answer in your own words: what specifically does it avoid writing to HBM that standard attention writes?
 
 ## Phase 3 lab — Serving fundamentals
-1. Open `vllm-project/vllm`'s `vllm/core/scheduler.py`. Find the method that decides which requests run in the next step. Answer: what happens to a request that doesn't fit in the current step's token budget?
+1. Open `vllm-project/vllm`'s `vllm/v1/core/sched/scheduler.py`. Find the method that decides which requests run in the next step. Answer: what happens to a request that doesn't fit in the current step's token budget?
 2. Read the Orca paper's Figure explaining iteration-level scheduling. Explain in plain English why this beats request-level batching for tail latency.
 3. Using `locust` or a raw asyncio client, hit any local server (yours from Project 1, or a public demo) at increasing QPS and plot the latency-vs-QPS curve. Identify the saturation knee visually.
 
 ## Phase 4 lab — Optimization techniques
-1. Read `vllm-project/vllm`'s `vllm/core/block_manager.py`. Find the block allocation and the prefix-caching (copy-on-write) logic. Answer: what's stored in the "block table" for one sequence?
+1. Read `vllm-project/vllm`'s `vllm/v1/core/kv_cache_manager.py` and `vllm/v1/core/block_pool.py`. Find the block allocation and the prefix-caching logic (block hashing, reference counts). Answer: what's stored in the "block table" for one sequence, and what decides which cached block is evicted first?
 2. Quantize any small HF model with `bitsandbytes` `load_in_8bit=True`. Compare memory footprint (`torch.cuda.memory_allocated()`) before/after.
 3. Read the Speculative Decoding paper's algorithm box. Answer: why is the expected speedup bounded by the draft model's acceptance rate, and what happens in the worst case (0% acceptance)?
 

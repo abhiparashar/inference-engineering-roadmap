@@ -9,12 +9,16 @@ A practical, project-driven path from newbie → **top 1% inference engineer**: 
 ## Start here
 
 1. **[`GETTING-STARTED.md`](GETTING-STARTED.md)** ← read this first. Prerequisites, and (critically) **how to get GPU access** — including what you can and cannot do on an Apple Silicon Mac.
-2. **[`ROADMAP.md`](ROADMAP.md)** — the full 11-phase track. This is the main document.
-3. **[`projects/README.md`](projects/README.md)** — 21 projects (small + large + capstones) mapped to phases. Nothing pre-built; you build them.
-4. **[`labs/README.md`](labs/README.md)** — bite-sized "read this exact file in this real repo and answer this" exercises per phase.
-5. **[`playbooks/`](playbooks/)** — reusable methodology: [benchmarking](playbooks/benchmarking.md), [profiling](playbooks/profiling.md), [production readiness](playbooks/production-readiness-checklist.md).
-6. **[`GLOSSARY.md`](GLOSSARY.md)** — every acronym in this repo (TTFT, TPOT, HBM, MIG, TP/PP, roofline...) in plain English.
-7. **[`resources/README.md`](resources/README.md)** — consolidated papers, books, engineering blogs, OSS repos, plus how to stay current and make your first OSS contribution.
+2. **[`HABITS.md`](HABITS.md)** — the 12 habits of a top-1% inference engineer, and the concrete rule in this repo that enforces each one.
+3. **[`ENGINE.md`](ENGINE.md)** — **the spine project.** One model (Qwen3), one engine you build by hand, growing one milestone per phase from "serve it with existing tools" to "harden it against vLLM". This is the thing you are actually building.
+4. **[`ROADMAP.md`](ROADMAP.md)** — the full 11-phase track: what to learn, read, and study for each milestone.
+5. **[`LAB-NOTEBOOK.md`](LAB-NOTEBOOK.md)** — predict → measure → explain, for every experiment. Includes the **graveyard** of failed optimizations and your GPU bill.
+6. **[`READING-LOG.md`](READING-LOG.md)** — 20 minutes a day of serving-engine source (nano-vllm → vLLM V1 → SGLang), in a fixed order, one log line per session.
+7. **[`projects/README.md`](projects/README.md)** — the spine milestones plus 21 practice projects mapped to phases. Nothing pre-built; you build them.
+8. **[`labs/README.md`](labs/README.md)** — bite-sized "read this exact file in this real repo and answer this" exercises per phase.
+9. **[`playbooks/`](playbooks/)** — reusable methodology: [benchmarking](playbooks/benchmarking.md), [profiling](playbooks/profiling.md), [production readiness](playbooks/production-readiness-checklist.md).
+10. **[`GLOSSARY.md`](GLOSSARY.md)** — every acronym in this repo (TTFT, TPOT, HBM, MIG, TP/PP, roofline...) in plain English.
+11. **[`resources/README.md`](resources/README.md)** — consolidated papers, books, engineering blogs, OSS repos, plus how to stay current and make your first OSS contribution.
 
 ## The 11 phases
 
@@ -29,17 +33,22 @@ A practical, project-driven path from newbie → **top 1% inference engineer**: 
 | 6 | Distributed Inference (TP/PP, disaggregation, load balancing) | How do I serve a model too big for one GPU, to millions of users? |
 | 7 | Observability, Reliability, Cost (SRE for inference) | How do I know it's healthy, and what does it cost per token? |
 | 8 | MLOps Glue (Docker, K8s, CI/CD, IaC) | How do I ship and roll it back safely? |
-| 9 | Beyond LLMs (recsys/vision/speech, TPU/Inferentia/CPU, edge, security, RAG) | What about the 50% of inference that isn't an LLM? |
+| 9 | *(Optional)* Beyond LLMs (recsys/vision/speech, TPU/Inferentia/CPU, edge, security, RAG) | What about the 50% of inference that isn't an LLM? |
 | 10 | Capstones | Can I prove all of the above with real artifacts? |
 
 Full diagrams: [`assets/roadmap-diagram.md`](assets/roadmap-diagram.md).
 
 ## How this repo is meant to be used
 
+- **One model, one engine, end to end.** Every phase adds a milestone to `my-engine` ([`ENGINE.md`](ENGINE.md)) for the same anchor model. You build a tiny engine yourself in Phases 1-4, *then* read vLLM in Phase 5.
+- **Predict before you measure.** Every experiment starts with a paper estimate and a written prediction in [`LAB-NOTEBOOK.md`](LAB-NOTEBOOK.md). Failures go to the graveyard, never the trash.
+- **Boring, measurable wins.** A change is kept only if it passes the [keep rule](HABITS.md#12-the-keep-rule-boring-wins): beats the noise band, holds at p99, keeps outputs correct, and is explained by a trace.
 - **Ratio discipline**: 1 hour reading → 3 hours building/profiling/reading source code. Top 1% comes from hours inside a profiler and inside other people's codebases, not papers read.
 - **Every phase ends with a committed artifact** (a benchmark table, a profiler screenshot + writeup, a working service). If a phase produced no artifact, it isn't finished. See the exit-artifact rule in [`ROADMAP.md`](ROADMAP.md).
 - **Be honest in your numbers.** Follow [`playbooks/benchmarking.md`](playbooks/benchmarking.md) — percentiles at fixed load, never averages of "as fast as possible" loops.
 
 ## Progress
 
-Track status in [`projects/README.md`](projects/README.md) and commit as you go. Suggested pace for a part-time newbie (10-15 hr/week): **~7-8 months** end to end. Phases 2-4 are where real differentiation happens — don't rush them.
+Track status in [`projects/README.md`](projects/README.md) (spine milestones first) and commit as you go. Suggested pace for a part-time newbie (10-15 hr/week): **~7-8 months** end to end, less if you skip the optional Phase 9. Phases 2-4 (milestones M2-M4) are where real differentiation happens — don't rush them.
+
+Two gates no phase can skip: a **reproduced paper speedup** (M4) and **one merged fix in an open-source inference engine** (before the capstone is done).

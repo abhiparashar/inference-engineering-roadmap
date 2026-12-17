@@ -19,7 +19,7 @@ flowchart TD
         P7[Phase 7\nObservability, Reliability, Cost]
         P8[Phase 8\nContainers, K8s, CI/CD, IaC]
     end
-    subgraph Breadth
+    subgraph Breadth["Breadth (optional)"]
         P9[Phase 9\nBeyond LLMs: Recsys, Hardware Diversity, Edge, Security, RAG]
     end
     subgraph Mastery

@@ -107,6 +107,7 @@ You're done when you can, without notes:
 
 - **[13 — Prometheus + Grafana observability stack](../../projects/README.md)** (small): instrumented server, metrics/traces stack, dashboards, burn-rate alerts, and a fault-injection table proving each alert fires and clears. **Required Phase 7 artifact.**
 - **[14 — Canary/shadow deployment harness with automated quality diff](../../projects/README.md)** (large): traffic mirroring with hard isolation, paired latency and quality comparison, and a promote/reject verdict computed against pre-declared thresholds. **This is the Phase 7 exit artifact.**
+- **Spine milestone [M7](../../ENGINE.md#m7--know-the-bill-phase-7)**: metrics and an SLO for `my-engine`, and a dated $/1M-token table: `my-engine` vs vLLM vs a hosted API's price for the same model.
 
 Also do the [Phase 7 labs](../../labs/README.md#phase-7-lab--observabilitysre) — the SRE-book SLO chapter and the DCGM metric-selection exercise pair directly with lessons 5 and 3.
 

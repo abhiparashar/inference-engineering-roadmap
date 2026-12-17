@@ -1,5 +1,7 @@
 # Phase 9 — Beyond LLMs: Recsys, Vision, Speech, Hardware Diversity, Edge, Security, RAG (Deep Dive)
 
+> **Optional phase.** Breadth, not depth. If your target is LLM serving, skip it or compress it to a week of reading, and go deeper on Phases 2-8 instead. Boring, measurable depth beats broad familiarity ([`HABITS.md`](../../HABITS.md#12-the-keep-rule-boring-wins)).
+
 > **Goal:** stop being an LLM-serving engineer and become an *inference* engineer. By the end of this phase you can size a ranking service at a million QPS inside a 10 ms budget, find the bottleneck in a vision pipeline that isn't the model, write a streaming ASR latency contract, price TPU/Inferentia/CPU against an NVIDIA GPU for a specific workload, tune an ANN index to a recall target instead of a vibe, ship a model that fits in megabytes on a phone, convert and verify a model across runtimes without silent numerical drift, isolate tenants on shared GPUs and defend against prompt injection, and hold a RAG pipeline to per-stage latency budgets with a fallback for every stage.
 
 This folder is the long-form version of [Phase 9 in the ROADMAP](../../ROADMAP.md#phase-9--beyond-llms-recsysvisionspeech-hardware-diversity-edge-and-security). Phases 1-8 went deep on exactly one workload shape: a large autoregressive model, tens of QPS, long streaming outputs, NVIDIA GPUs, one model per request. That shape is maybe a third of production inference by request count and a much smaller fraction by *service* count.

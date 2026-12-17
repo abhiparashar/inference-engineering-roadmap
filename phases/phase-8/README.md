@@ -105,6 +105,7 @@ You're done when you can, without notes:
 ## Projects that belong to this phase
 
 - **[15 — Multi-stage Dockerfile + GPU-aware CI/CD benchmark gate](../../projects/README.md)** (small→large): the optimized image, instrumented cold start, k8s manifests that drain cleanly, a digest-addressed artifact with lineage, CI quality + performance gates that each catch a regression the other misses, and four timed rollback scenarios. **This is the Phase 8 exit artifact.**
+- **Spine milestone [M8](../../ENGINE.md#m8--ship-it-phase-8)**: `my-engine` containerized, with a CI benchmark gate whose thresholds come from your measured noise band.
 
 Also do the [Phase 8 labs](../../labs/README.md#phase-8-lab--mlops) — the image-size comparison, the GPU pod spec, and the failing-benchmark workflow stub pair directly with lessons 3, 4 and 8.
 

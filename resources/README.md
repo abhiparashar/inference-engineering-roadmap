@@ -61,7 +61,8 @@ Everything referenced across the roadmap, in one place, so you can use it as a r
 | `huggingface/transformers` | `models/llama/modeling_llama.py` — KV-cache handling in plain PyTorch | 1 |
 | `Dao-AILab/flash-attention` | README algorithm section + kernel tiling comments | 2 |
 | `pytorch/pytorch` | `aten/src/ATen/native/cuda/` — real kernel structure | 2 |
-| `vllm-project/vllm` | `vllm/core/scheduler.py`, `vllm/core/block_manager.py`, `vllm/entrypoints/openai/`, `benchmarks/benchmark_serving.py` | 3, 4, 5, 7 |
+| `vllm-project/vllm` | `vllm/v1/core/sched/scheduler.py`, `vllm/v1/core/kv_cache_manager.py`, `vllm/v1/core/block_pool.py`, `vllm/entrypoints/openai/`, `vllm/benchmarks/serve.py` | 3, 4, 5, 7 |
+| `GeeeekExplorer/nano-vllm` | the whole repo (~1,200 lines); `nanovllm/engine/` first | 3, 4, 5 — read before vLLM ([`READING-LOG.md`](../READING-LOG.md)) |
 | `huggingface/text-generation-inference` | Rust router queue/batching logic | 3, 5 |
 | `triton-inference-server/server` | `config.pbtxt` dynamic batching + ensemble models | 5 |
 | `sgl-project/sglang` | RadixAttention prefix-sharing tree | 4, 5 |
@@ -105,7 +106,7 @@ Reading source code makes you good; contributing makes it verifiable. A merged P
 4. **Fix a small bug** you triaged in step 2.
 5. **Implement a feature** (a new quantization backend hook, a scheduler policy option, a metric) — by now you know the codebase and the maintainers know you.
 
-Do steps 1-2 during Phase 5, when you're already deep in these codebases anyway.
+Do steps 1-2 during Phase 5, when you're already deep in these codebases anyway. **These are gates, not suggestions** ([`HABITS.md`](../HABITS.md#11-one-real-fix-upstream)): a PR or bug reproduction posted is required to exit Phase 5, and one merged substantive fix (step 4 or 5 — not a typo) is required before the capstone counts as done. Your `my-engine` gap decomposition (M5) and reading log are the best source of real, fixable issues.
 
 ## Career layer — what this roadmap qualifies you for
 

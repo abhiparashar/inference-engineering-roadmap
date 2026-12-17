@@ -104,6 +104,7 @@ You're done when you can, without notes:
 
 - **[11 — Manual tensor parallelism with `torch.distributed`](../../projects/README.md)** (small): shard a feedforward and an attention layer across ranks, verify against the unsharded forward pass. Demystifies TP completely.
 - **[12 — Multi-replica serving + prefix-aware sticky load balancer](../../projects/README.md)** (large): TP-served model, multiple replicas, a router implementing consistent-hash/prefix-aware routing, with a measured cache-hit-rate and TTFT comparison against round-robin. **This is the Phase 6 exit artifact.**
+- **Spine milestone [M6](../../ENGINE.md#m6--beyond-one-gpu-phase-6)**: TP=2 inside `my-engine` (output must match TP=1) plus a prefix-aware router over two replicas.
 
 Also do the [Phase 6 labs](../../labs/README.md#phase-6-lab--distributed-inference) — the Megatron `ColumnParallelLinear` read pairs directly with lesson 3.
 

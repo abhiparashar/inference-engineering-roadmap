@@ -87,8 +87,9 @@ You're done when you can, without notes:
 
 ## Projects that belong to this phase
 
-- **[03 — Quantization benchmark](../../projects/README.md)** (small): FP16 vs INT8 vs INT4 (GPTQ/AWQ) with memory, tokens/sec, TTFT/TPOT and perplexity. One table, fully reproducible.
-- **[06 — Simplified PagedAttention](../../projects/README.md)** (large): block pool, block tables, copy-on-write prefix sharing, integrated into your Phase-3 continuous-batching engine, with a fragmentation and prefix-hit-rate study. **This is the Phase 4 exit artifact.**
+- **[06 — Quantization benchmark](../../projects/README.md)** (small): FP16 vs INT8 vs INT4 (GPTQ/AWQ) with memory, tokens/sec, TTFT/TPOT and perplexity. One table, fully reproducible.
+- **[07 — Simplified PagedAttention](../../projects/README.md)** (large): block pool, block tables, copy-on-write prefix sharing, integrated into your Phase-3 continuous-batching engine, with a fragmentation and prefix-hit-rate study. **This is the Phase 4 exit artifact.**
+- **Spine milestone [M4](../../ENGINE.md#m4--make-each-token-cheaper-phase-4)**: paged KV + prefix sharing, hand-written INT8, and speculative decoding inside `my-engine` — with the **required paper reproduction**: a claim-vs-mine table for the speculative-decoding speedup on your own hardware.
 
 ---
 

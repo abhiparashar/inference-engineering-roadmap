@@ -2,6 +2,8 @@
 
 Every term/acronym used in this repo, in plain English. Alphabetical.
 
+**Anchor model** — the one open model you use for every milestone of the spine project ([`ENGINE.md`](ENGINE.md)): Qwen3-0.6B, scaling to Qwen3-8B. One model end to end, so every number is comparable with every other.
+
 **ANN (Approximate Nearest Neighbor)** — vector search that trades a little accuracy (recall) for a lot of speed. Used in RAG retrieval. Common index types: HNSW (graph-based), IVF (clustering-based).
 
 **Arithmetic intensity** — FLOPs performed per byte of memory moved. Low intensity = memory-bound (you're waiting on memory, not math). The number you compute to decide *which* optimization will help.
@@ -38,6 +40,8 @@ Every term/acronym used in this repo, in plain English. Alphabetical.
 
 **GPTQ** — post-training quantization using approximate second-order (Hessian-based) error compensation, layer by layer.
 
+**GQA (Grouped-Query Attention)** — several query heads share one key/value head. Qwen3-0.6B has 16 query heads and 8 KV heads, so its KV-cache is half the size it would be with one KV head per query head.
+
 **HBM (High Bandwidth Memory)** — the GPU's main memory (e.g. 80GB on an A100/H100). Large but "slow" relative to on-chip SRAM; most kernel optimization is about touching it less.
 
 **HNSW (Hierarchical Navigable Small World)** — a graph-based ANN index; the common default for vector search. Its knob trades recall against latency/memory.
@@ -45,6 +49,8 @@ Every term/acronym used in this repo, in plain English. Alphabetical.
 **KV-cache** — cached Key and Value tensors from previous decode steps so you don't recompute attention over the whole sequence every step. Trades memory for compute; its size (batch × seq_len × layers × heads × dim × dtype) is the main constraint on serving concurrency.
 
 **Little's Law** — L = λW (concurrency = arrival rate × latency). The queueing identity behind capacity planning and why latency explodes near saturation.
+
+**MBU / MFU (Model Bandwidth / FLOPs Utilization)** — achieved memory bandwidth (or FLOP/s) as a % of the hardware peak. MBU is the meaningful number for decode (memory-bound); MFU for prefill (compute-bound).
 
 **MIG (Multi-Instance GPU)** — NVIDIA feature that partitions one physical GPU into isolated instances with dedicated memory/compute slices. Used for multi-tenant isolation.
 
@@ -64,11 +70,21 @@ Every term/acronym used in this repo, in plain English. Alphabetical.
 
 **Prompt injection** — untrusted input (user text or retrieved documents) hijacking model behavior. The LLM-era analogue of SQL injection.
 
+**PTX (Parallel Thread Execution)** — NVIDIA's portable "virtual assembly". Triton and `nvcc` emit PTX; `ptxas` compiles it to SASS. See [Phase 2 lesson 11](phases/phase-2/11-one-level-below.md).
+
+**QK-norm** — an RMSNorm applied to each attention head's query and key vectors before RoPE. Used by Qwen3 to keep attention scores stable.
+
 **Quantization** — representing weights/activations/KV-cache in fewer bits (INT8, INT4) to cut memory footprint and bandwidth pressure. The highest-leverage single optimization for memory-bound decode.
 
 **RAG (Retrieval-Augmented Generation)** — retrieve relevant documents, inject them into the prompt, then generate. Adds a retrieval latency line item before the model even starts.
 
+**RMSNorm** — LayerNorm without the mean subtraction and bias: divide by the root-mean-square, multiply by a learned scale. Cheaper, and the standard in modern LLMs.
+
+**RoPE (Rotary Position Embedding)** — encodes position by rotating pairs of dimensions in q and k by a position-dependent angle, instead of adding a position vector to the input. Qwen3 uses base θ = 1,000,000.
+
 **Roofline model** — plot of achievable performance vs arithmetic intensity; shows whether a kernel is limited by compute or memory bandwidth. Your first diagnostic before optimizing anything.
+
+**SASS** — the real machine instructions for one NVIDIA GPU generation (e.g. `sm_75` on a T4). What actually runs; read it with `cuobjdump -sass` to see tensor-core use (`HMMA`), load width (`LDG.E.128`), and register spills (`STL`/`LDL`).
 
 **SLO / SLI / SLA** — Service Level Objective (target, e.g. "p99 TTFT < 500ms"), Indicator (the measurement), Agreement (the contract with consequences).
 
@@ -76,7 +92,11 @@ Every term/acronym used in this repo, in plain English. Alphabetical.
 
 **Speculative decoding** — a small "draft" model proposes several tokens; the big model verifies them in one parallel pass and accepts the matching prefix. Converts sequential decode into parallel verification. Speedup is bounded by acceptance rate. Variants: Medusa (extra heads), EAGLE.
 
+**Spine project** — `my-engine`, the single inference engine you build by hand across every phase ([`ENGINE.md`](ENGINE.md)).
+
 **SRAM / shared memory** — tiny, very fast on-chip GPU memory per SM. FlashAttention's whole trick is keeping work here instead of in HBM.
+
+**SwiGLU** — the MLP used by Llama/Qwen-style models: `down(silu(gate(x)) * up(x))`. Three weight matrices instead of the classic two.
 
 **Tensor parallelism (TP)** — split individual weight matrices across GPUs; requires an all-reduce per layer, so it wants fast intra-node interconnect (NVLink).
 

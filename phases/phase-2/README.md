@@ -57,6 +57,7 @@ The tool that tells you which one you're in is the **roofline model** (lesson 5)
 | 8 | [Profiling in practice](08-profiling-in-practice.md) | "I can take an unknown model, profile it, and say within 20 minutes whether it's compute-, memory-, or overhead-bound — with evidence." |
 | 9 | [Build: roofline benchmark + a fused Triton kernel](09-build-roofline-and-triton-kernel.md) | "I plotted a real roofline on a real GPU, then wrote a fused kernel that beat eager PyTorch, and explained the win in HBM round-trips." |
 | 10 | [Exercises & exit artifact](10-exercises-and-artifacts.md) | The concrete proof that Phase 2 is done. |
+| 11 | [One level below: PTX, SASS, and what actually ran](11-one-level-below.md) | "I can open a kernel's SASS and prove tensor cores ran, loads were 128-bit, or registers spilled — and `ncu`'s Source view tells me which instruction everyone waits on." |
 
 ---
 
@@ -85,6 +86,8 @@ You're done when you can, without notes:
 - **[05 — Fused Triton kernel](../../projects/README.md)** (large): write a fused softmax or bias+GELU in Triton, beat eager PyTorch, explain the win in HBM round-trips.
 
 Both are specified in [lesson 9](09-build-roofline-and-triton-kernel.md).
+
+- **Spine milestone [M2](../../ENGINE.md#m2--profile-it-on-a-real-gpu-phase-2)**: move `my-engine` to a GPU, profile one decode step, name the bottleneck with evidence, keep one measured win (or log one failure), and read the SASS of the kernel you touched ([lesson 11](11-one-level-below.md)).
 
 ---
 

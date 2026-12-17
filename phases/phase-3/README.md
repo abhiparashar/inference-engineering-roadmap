@@ -86,6 +86,7 @@ You're done when you can, without notes:
 
 - **[01 — Tiny inference server](../../projects/README.md)** (small): `/generate_naive` vs `/generate_batched`, load-tested, with a committed p50/p90/p99 + throughput table. **This is the Phase 3 exit artifact.**
 - **[02 — Continuous-batching engine](../../projects/README.md)** (large): an in-flight scheduler with per-sequence KV-cache, eviction, and admission — a tiny vLLM, benchmarked against the two endpoints above.
+- **Spine milestone [M3](../../ENGINE.md#m3--serve-many-users-phase-3)**: the same three schedulers built into `my-engine` behind an OpenAI-style streaming endpoint, measured at three fixed loads.
 
 ---
 

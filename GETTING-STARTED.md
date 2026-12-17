@@ -61,6 +61,8 @@ Marketplace/cloud options, roughly cheapest → most expensive: **vast.ai**, **R
 5. Track what you spent per experiment. This is literally the Phase 7 skill (cost per token) applied to your own learning.
 
 ### Choosing model sizes while learning
+**Default: one anchor model family for the whole roadmap** ([`ENGINE.md`](ENGINE.md)) — **Qwen3-0.6B** (~1.2 GB in BF16; runs on your Mac and on a free T4) for M0-M3, and **Qwen3-8B** (~16.4 GB in BF16; needs a 24 GB+ card, comfortable on 40-80 GB) from M4 on. Same architecture and tokenizer, so your code carries over and 0.6B doubles as the speculative-decoding draft model. On a T4 use FP16 (no BF16 support on that chip). The guidance below is for the practice projects.
+
 Don't start with 70B models. Use the smallest model that still exhibits the phenomenon you're studying:
 - Phase 1-3 mechanics: GPT-2 small / distilgpt2 / any ~0.5-1.5B model (Qwen2.5-0.5B, TinyLlama class)
 - Phase 4 quantization effects: ~1-7B (small enough to iterate fast, big enough that quantization matters)
@@ -85,4 +87,5 @@ You learn the same lessons for 1/100th the cost. Frontier-size runs prove nothin
 1. **Timebox reading.** If a paper isn't clicking in 45 minutes, move to the code or the lab and come back.
 2. **Always produce an artifact.** Every phase must end with something committed to this repo — a benchmark table, a writeup, working code. No artifact = phase not done.
 3. **Prefer the smallest reproduction.** Most inference concepts (batching, KV-cache, paging, speculative decoding) can be demonstrated on a tiny model on a laptop. Rent GPUs for *scale*, not for *understanding*.
-4. **Log your numbers honestly**, including the ones that disprove your assumption. That habit is most of what makes a top-1% performance engineer.
+4. **Log your numbers honestly**, including the ones that disprove your assumption. That habit is most of what makes a top-1% performance engineer. Use [`LAB-NOTEBOOK.md`](LAB-NOTEBOOK.md): prediction first, result second, failures to the graveyard.
+5. **Track what you spend** in the notebook's GPU-bill table. It's your first cost-per-token dataset.

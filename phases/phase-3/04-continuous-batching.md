@@ -251,6 +251,6 @@ This simulator, made real with an actual model and a real KV pool, is **Project 
 - **KV-cache memory is the binding constraint, not compute**: ~0.5 MB/token for 7B MHA → ~62 concurrent 2k-token sequences on 80 GB, well under the compute-bound B ≈ 150-300. Hence GQA, KV quantization, PagedAttention.
 - Over-admission is handled by **preemption** (recompute vs swap). Track a preemption counter; it's your over-admission alarm.
 - **Prefill interference** is the new failure mode: one long prompt stalls every decoding user's token stream. Fixes: **chunked prefill under a token budget**, decode-priority policies, and prefill/decode **disaggregation**.
-- Read `vllm/core/scheduler.py` (budget, three queues, preemption) and TGI's `router/src/queue.rs` (filter/concatenate). Same algorithm, different policy dialects.
+- Read `vllm/v1/core/sched/scheduler.py` (token budget, waiting/running queues, preemption) and TGI's `router/src/queue.rs` (filter/concatenate). Same algorithm, different policy dialects.
 
 **Next:** [Queueing theory for inference →](05-queueing-theory.md) — why the batch size that maximizes throughput is *never* the one that protects p99, in closed form.

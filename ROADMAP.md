@@ -7,7 +7,9 @@
 
 ## 0. How to use this document
 
-- **Do not skip phases.** Each phase assumes the previous one is muscle memory, not just "read about it."
+- **Build one thing all the way through.** The spine project [`ENGINE.md`](ENGINE.md) is a small inference engine for one anchor model (Qwen3-0.6B → Qwen3-8B) that you build by hand. Every phase below ends with a **Spine milestone** line: that milestone is the phase's main build. The small/large projects are practice reps around it.
+- **Follow the 12 habits** in [`HABITS.md`](HABITS.md): predict before you measure, do the arithmetic before you profile, log failures, know the bill, keep only boring measurable wins. Each experiment goes in [`LAB-NOTEBOOK.md`](LAB-NOTEBOOK.md); each day gets 20 minutes of [`READING-LOG.md`](READING-LOG.md).
+- **Do not skip phases** (Phase 9 is the one optional exception). Each phase assumes the previous one is muscle memory, not just "read about it."
 - **Every phase has 4 parts**: Learn (plain-English + real sources) → Study real code (OSS) → Build (small + large project) → Internalize (best practices + self-check).
 - **Ratio discipline**: for every 1 hour reading, spend 3 hours building/profiling/reading source code. Top 1% engineers are distinguished by *hours spent inside a profiler and inside someone else's source code*, not by papers read.
 - **Every phase ends with a committed artifact** — a benchmark table, a profiler trace + writeup, or working code in this repo. Self-check questions are for you; artifacts are the proof. **No artifact = phase not finished.** This is also what you'll show in interviews.
@@ -30,13 +32,15 @@ flowchart TD
     P5 --> P6[Phase 6: Distributed Inference: parallelism, disaggregation, multi-node]
     P6 --> P7[Phase 7: Observability, Reliability, Cost / SRE for inference]
     P7 --> P8[Phase 8: MLOps glue: containers, k8s, CI/CD, IaC]
-    P8 --> P9[Phase 9: Beyond LLMs — recsys/vision/speech, hardware diversity, edge, security, RAG]
+    P8 --> P9[Phase 9 - optional: Beyond LLMs — recsys/vision/speech, hardware diversity, edge, security, RAG]
     P9 --> P10[Phase 10: Capstones — build your own mini-vLLM + deploy it for real]
 ```
 
-Two things run in parallel with every phase and never stop:
-1. **Read one OSS codebase deeply per phase** (not skim — trace a real request end to end).
-2. **Profile something real per phase** (nsight, py-spy, `torch.profiler`) — top 1% engineers *measure before they claim*.
+Four things run in parallel with every phase and never stop:
+1. **Grow `my-engine`** — one milestone per phase ([`ENGINE.md`](ENGINE.md)), always on the same model.
+2. **Read serving-engine source 20 minutes a day** ([`READING-LOG.md`](READING-LOG.md)) — not skim; trace a real request end to end.
+3. **Profile something real per phase** (nsight, py-spy, `torch.profiler`) — top 1% engineers *measure before they claim*.
+4. **Predict, measure, log** ([`LAB-NOTEBOOK.md`](LAB-NOTEBOOK.md)) — every number gets a written prediction first; every failure gets a graveyard line.
 
 ---
 
@@ -59,6 +63,7 @@ Two things run in parallel with every phase and never stop:
 ### Build
 - **Small project**: Write a Python HTTP server *without* any framework (raw `socket` module) that responds to `GET /health`. Then rewrite it with FastAPI. Compare — understand what the framework is doing for you.
 - **Large project**: N/A yet — foundations phase has no large project by design.
+- **Spine milestone — [M0](ENGINE.md#m0--serve-it-the-boring-way-phase-0-on-your-mac)**: serve Qwen3-0.6B yourself (llama.cpp `llama-server` + a plain `transformers` script), stream it with `curl`, and compare measured tok/s against your bandwidth-ceiling estimate.
 
 ### Self-check before moving on
 - Can you explain why a GPU forward pass with batch size 1 wastes >90% of GPU compute? (If not: you don't yet understand compute vs memory-bound work — proceed to Phase 2 concepts early if needed.)
@@ -88,7 +93,8 @@ Two things run in parallel with every phase and never stop:
 
 ### Build
 - **Small project**: Implement a minimal GPT-2-style forward pass **from scratch in NumPy** (no PyTorch) for a tiny hand-rolled model (or load real GPT-2 weights and reimplement just the math) — including manual KV-cache management as a Python dict of arrays. Generate text with it. This forces you to internalize every tensor shape.
-- **Large project**: Build "GPT-2 inference from absolute scratch" — implement tokenizer decode, embedding lookup, attention, layernorm, feedforward, and greedy/top-k sampling, entirely without `transformers`/`torch.nn` (raw tensor ops only, PyTorch tensors allowed for math but no `nn.Module` layers). Benchmark it against the real HuggingFace GPT-2 pipeline for output-token match and speed. (This is essentially a personal version of [Karpathy's `llm.c`](https://github.com/karpathy/llm.c) philosophy — understand by rebuilding.)
+- **Large project**: Build "GPT-2 inference from absolute scratch" — implement tokenizer decode, embedding lookup, attention, layernorm, feedforward, and greedy/top-k sampling, entirely without `transformers`/`torch.nn` (raw tensor ops only, PyTorch tensors allowed for math but no `nn.Module` layers). Benchmark it against the real HuggingFace GPT-2 pipeline for output-token match and speed. (This is essentially a personal version of [Karpathy's `llm.c`](https://github.com/karpathy/llm.c) philosophy — understand by rebuilding.) Treat GPT-2 as the warm-up.
+- **Spine milestone — [M1](ENGINE.md#m1--forward-pass-and-kv-cache-by-hand-phase-1)**: the same thing for the anchor model, Qwen3-0.6B — RMSNorm, RoPE, QK-norm, GQA, SwiGLU, tied LM head, KV-cache — passing the token-for-token correctness gate against `transformers`.
 
 ### Self-check
 - Can you draw, from memory, the exact tensor shapes flowing through one attention layer for batch=2, seq_len=10, heads=8, d_model=512?
@@ -120,6 +126,8 @@ Two things run in parallel with every phase and never stop:
 ### Build
 - **Small project**: Install NVIDIA Nsight Systems / Nsight Compute (or use Google Colab with GPU + `torch.profiler`). Profile a simple `torch.matmul` at different sizes and plot achieved TFLOPs vs matrix size — find where you hit the compute roofline. Then profile a memory-bound op (e.g. elementwise add on huge tensors) and show it's bandwidth-limited instead.
 - **Large project**: Write your own **naive CUDA kernel** (or Triton kernel using OpenAI's `triton` language, which is much more approachable for a newbie) for a fused operation — e.g. a fused softmax or a fused bias+GELU — and benchmark it against the unfused PyTorch eager-mode version. Show the speedup and *explain it using the roofline model* (how many fewer HBM round trips).
+- **One level below**: read the PTX/SASS of the kernel you just wrote — prove tensor cores ran, check load width, find spills ([lesson 11](phases/phase-2/11-one-level-below.md)).
+- **Spine milestone — [M2](ENGINE.md#m2--profile-it-on-a-real-gpu-phase-2)**: move `my-engine` to a GPU, profile one decode step, name the bottleneck with evidence, and keep one measured win (or log one failure).
 
 ### Tools to install and get comfortable with now
 - `nvidia-smi`, **Nsight Systems**, **Nsight Compute**, `torch.profiler` + Chrome trace viewer, `triton` (pip install), `py-spy` (for Python-level CPU profiling of the serving process itself, not just the GPU kernel).
@@ -149,11 +157,12 @@ Two things run in parallel with every phase and never stop:
 
 ### Study this code
 - `huggingface/text-generation-inference` (TGI) → look at the request queue and batching logic in the `router` (Rust) crate — even without deep Rust knowledge, the flow (`queue.rs`) is readable.
-- `vllm-project/vllm` → `vllm/core/scheduler.py` — this *is* continuous batching, in Python, readable. Trace one request through `Scheduler.schedule()`.
+- `vllm-project/vllm` → `vllm/v1/core/sched/scheduler.py` — this *is* continuous batching, in Python, readable. Trace one request through `Scheduler.schedule()`.
 
 ### Build
 - **Small project**: Take your Phase-1 from-scratch GPT-2 (or just use HF `pipeline`) and build a FastAPI server with **two endpoints**: `/generate_naive` (processes one request at a time, blocking) and `/generate_batched` (a background asyncio worker that accumulates requests for up to `T` ms or `N` requests, runs them as a real batch). Load test both with `locust` or a raw `asyncio` client and produce a table of p50/p90/p99 latency and throughput. Commit that table — it's your Phase 3 exit artifact, and the first "real" inference-engineering result you'll have produced.
 - **Large project**: Extend the above into a **real continuous-batching engine**: maintain a pool of "in-flight" sequences, each with its own KV-cache, and at every decode step (a) advance every active sequence by one token, (b) evict finished sequences, (c) admit new queued requests into freed slots. Benchmark against your static/dynamic batching versions. This is literally a tiny vLLM scheduler.
+- **Spine milestone — [M3](ENGINE.md#m3--serve-many-users-phase-3)**: put `my-engine` behind an OpenAI-style streaming endpoint with naive / static / continuous scheduling, and report p50/p99 TTFT and TPOT at three fixed loads.
 
 ### Best practices to internalize (see [`playbooks/benchmarking.md`](playbooks/benchmarking.md))
 - Always benchmark at a *fixed load* (QPS), never "run N requests as fast as possible and take the average."
@@ -192,7 +201,7 @@ Two things run in parallel with every phase and never stop:
 - Blog: [PyTorch — "CUDA Graphs"](https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/) and `torch.compile` docs.
 
 ### Study this code
-- `vllm-project/vllm` → `vllm/attention/backends/` and `vllm/core/block_manager.py` — see the actual page table implementation.
+- `vllm-project/vllm` → `vllm/v1/core/kv_cache_manager.py` and `vllm/v1/core/block_pool.py` (allocation, prefix hashing) and `vllm/v1/attention/backends/` (how the block table reaches the kernel) — see the actual page table implementation.
 - `casper-hansen/AutoAWQ` and `IST-DASLab/gptq` — reference quantization implementations.
 - `bitsandbytes` (`TimDettmers/bitsandbytes`) — read the `int8` matmul path.
 
@@ -200,6 +209,7 @@ Two things run in parallel with every phase and never stop:
 - **Small project**: Take a HuggingFace model, quantize it with `bitsandbytes` (INT8) and with GPTQ/AWQ (via `auto-gptq`/`autoawq`), and benchmark: memory footprint, tokens/sec, and output-quality delta (perplexity on a small eval set) for FP16 vs INT8 vs INT4. Produce a table — this table alone is a strong portfolio artifact.
 - **Large project**: Implement a **simplified PagedAttention** yourself — a Python KV-cache manager that allocates fixed-size blocks from a pool, maps logical sequence positions to physical blocks via a block table, and supports **prefix sharing** (two requests with the same system prompt share the same physical blocks, copy-on-write for divergence). Integrate it into your Phase-3 continuous-batching engine. This is the single most impressive project on this entire roadmap for demonstrating you understand "how vLLM actually works" rather than just "how to call vLLM."
 - **Bonus large project**: Implement speculative decoding end-to-end with a small draft model (e.g. distilgpt2 drafting for gpt2-large) and measure the real speedup + acceptance rate.
+- **Spine milestone — [M4](ENGINE.md#m4--make-each-token-cheaper-phase-4)**: add a paged KV-cache with prefix sharing, hand-written INT8 weight-only quantization, and speculative decoding (Qwen3-0.6B drafting for a larger Qwen3). **Required paper reproduction:** a claim-vs-mine table for the speculative-decoding speedup on your own hardware, at batch 1 and at your real batch size.
 
 ### Self-check
 - Explain PagedAttention's block table to someone in terms of OS virtual memory paging, in under 60 seconds.
@@ -228,6 +238,8 @@ Two things run in parallel with every phase and never stop:
 
 ### Build
 - **Small project**: Deploy the same model (e.g. Llama-3-8B or a smaller open model if GPU-constrained, e.g. Qwen2.5-1.5B) on **two different frameworks** (e.g. vLLM and TGI) locally or on a rented GPU (RunPod/Lambda/vast.ai), run the *identical* benchmark harness from Phase 3 against both, and produce a comparison report: throughput, TTFT, TPOT, memory usage, and ease of configuration.
+- **Spine milestone — [M5](ENGINE.md#m5--meet-the-masters-phase-5)**: serve the anchor model with vLLM and SGLang on the same harness as `my-engine`, then profile all three and decompose the gap into named, measured causes. Now read nano-vllm and vLLM V1 ([`READING-LOG.md`](READING-LOG.md)) — every file will answer a question you already had.
+- **OSS gate (required to exit this phase)**: post at least one PR or minimal bug reproduction with profiler evidence to vLLM, SGLang, llama.cpp, or nano-vllm. One merged substantive fix is required before the capstone counts as done ([`HABITS.md`](HABITS.md#11-one-real-fix-upstream)).
 - **Large project**: Stand up **Triton Inference Server** with an **ensemble pipeline**: a real multi-stage inference pipeline (e.g. audio → whisper transcription → LLM summarization → text-to-speech, or image preprocessing → classifier → postprocessing) as a single served ensemble with dynamic batching configured per stage. This mirrors real production pipelines (e.g. a content moderation pipeline: preprocessing → embedding model → classifier → policy layer) far more than a single-model demo does.
 
 ### Self-check
@@ -257,12 +269,13 @@ Two things run in parallel with every phase and never stop:
 
 ### Study this code
 - `NVIDIA/Megatron-LM` — read the tensor-parallel linear layer implementation (`ColumnParallelLinear`/`RowParallelLinear`) to see how a matmul is literally split across GPUs with `all_reduce`.
-- `vllm-project/vllm` → distributed executor code (`vllm/executor/`, `vllm/distributed/`) — see TP implemented on top of PyTorch's distributed primitives.
+- `vllm-project/vllm` → `vllm/model_executor/layers/linear.py` (column/row-parallel layers), `vllm/distributed/parallel_state.py` (process groups), and `vllm/v1/executor/` — see TP implemented on top of PyTorch's distributed primitives.
 - `ray-project/ray` → Ray Serve autoscaling policy code.
 
 ### Build
 - **Small project**: Using PyTorch's `torch.distributed`, manually shard a simple feedforward or attention layer's weight matrix across 2 (simulated, can be 2 processes on CPU/1 GPU with `NCCL`/`gloo`) ranks, run a forward pass, and verify the output matches the non-sharded version. This demystifies TP completely.
 - **Large project**: Deploy a model too large for one GPU (or artificially constrain a smaller model to simulate this) across multiple GPUs/processes using vLLM's built-in tensor-parallel serving (`--tensor-parallel-size`), then build a small **load balancer** (even a simple Python/NGINX reverse proxy) in front of multiple replicas implementing **prefix-aware sticky routing** (hash the first N tokens of the prompt/conversation ID to a consistent replica). Load test and show the cache-hit-rate difference vs round-robin.
+- **Spine milestone — [M6](ENGINE.md#m6--beyond-one-gpu-phase-6)**: tensor parallelism (TP=2) inside `my-engine` with output matching TP=1, plus a prefix-aware router over two replicas. Estimate all-reduce count and bytes per token first.
 
 ### Self-check
 - Given a model size, GPU memory, and number of GPUs, can you calculate whether you need TP, and how many GPUs minimum?
@@ -295,6 +308,7 @@ Two things run in parallel with every phase and never stop:
 ### Build
 - **Small project**: Instrument your Phase-3 server with `prometheus_client`: expose request latency histograms (p50/p90/p99 derivable), queue depth, batch size distribution, GPU memory usage. Wire up a local Grafana dashboard (Docker Compose: Prometheus + Grafana + your app) visualizing them live while you load-test.
 - **Large project**: Build a small **canary/shadow deployment harness**: run two versions of your server (e.g. FP16 vs INT8 quantized) behind a proxy that mirrors a % of real traffic to the canary, logs both outputs, and computes an automated quality-diff report (e.g. embedding similarity or exact-match rate between canary and baseline outputs) plus a latency/cost comparison — the exact workflow used before shipping a quantized model to production.
+- **Spine milestone — [M7](ENGINE.md#m7--know-the-bill-phase-7)**: Prometheus metrics and an SLO for `my-engine`, then a dated cost table — $/1M tokens at the SLO for `my-engine`, vLLM, and a hosted API's price for the same model.
 
 ### Self-check
 - Can you define an SLO for a hypothetical chat product and design the specific Prometheus alert rules that would page someone when it's at risk?
@@ -320,6 +334,7 @@ Two things run in parallel with every phase and never stop:
 ### Build
 - **Small project**: Containerize your Phase-3/7 server properly: multi-stage Dockerfile, non-root user, health checks, `.dockerignore`, GPU-enabled base image, image size optimized.
 - **Large project**: Write a minimal Terraform config that provisions a GPU instance (e.g. AWS `g5`/`g4dn` or a cheaper cloud like Lambda Labs/RunPod's Terraform provider if available) + a GitHub Actions CI/CD pipeline that: on push, builds the Docker image, runs your Phase-3 benchmark as a regression gate (fail the build if p99 latency or throughput regresses beyond a threshold), and deploys on success. This "benchmark-as-CI-gate" pattern is exactly what serious inference teams do.
+- **Spine milestone — [M8](ENGINE.md#m8--ship-it-phase-8)**: containerize `my-engine` and add a CI benchmark gate whose thresholds come from your measured noise band; prove it by turning CI red with a deliberately slowed commit.
 
 ### Self-check
 - What is your service's time to rollback, measured with a cold image cache — and what are three decisions, made weeks earlier, that would make rollback impossible?
@@ -327,6 +342,9 @@ Two things run in parallel with every phase and never stop:
 
 ---
 ## Phase 9 — Beyond LLMs: Recsys/Vision/Speech, Hardware Diversity, Edge, and Security
+
+> **Optional.** Breadth, not depth. Skip it (or compress it to a week of reading) if your target is LLM serving — go deep on Phases 2-8 first. The only spine work here is an optional CPU/GGUF run of the anchor model (M9).
+
 *Goal: "inference engineering" is bigger than LLM serving. This phase closes that gap — most of this roadmap goes deep on LLMs because that's where current MAANG hiring/blog output concentrates, but a top-1% inference engineer also knows why a recommender system serving 1M QPS at 10ms and an LLM serving 10 QPS at 2s are completely different engineering problems, and can serve on hardware other than an NVIDIA GPU.*
 
 > **Detailed deep-dive (basics → advanced, plain words):** [`phases/phase-9/`](phases/phase-9/README.md) — 12 lessons: the four numbers that classify any serving workload and which Phase 2-8 techniques transfer, ranking inference where the model is 11% of a 10ms budget and fan-out tail amplification is the real problem, vision pipelines whose dominant stage is JPEG decode rather than the forward pass, streaming speech contracts measured in real-time factor, hardware chosen on cost per unit of useful work (TPU/XLA static shapes, Neuron buckets, CPU economics, Apple Silicon), ANN indexes tuned to a recall target with the RAM arithmetic that decides your bill, on-device packaging against megabyte/milliwatt/thermal budgets, model conversion as a gated build step with numerical tolerances, prompt injection as blast-radius engineering plus token-denominated rate limits and MIG-vs-time-slicing isolation, RAG/agentic pipelines with a budget, timeout and fallback per stage, and two builds: a CPU-vs-GPU serving shootout and a RAG service with guardrails you attack yourself.
@@ -370,9 +388,9 @@ Two things run in parallel with every phase and never stop:
 
 > **Detailed deep-dive (basics → advanced, plain words):** [`phases/phase-10/`](phases/phase-10/README.md) — 8 lessons: how to choose a capstone for the job you want and scope it so it finishes, the six-requirement engineering bar (reproducible, measured, fairly compared, failure-tested, priced, bounded) that separates evidence from a demo, one brief per capstone below with its proof obligation, acceptance criteria and specific pitfalls, and the write-up/portfolio lesson — repo layout, the numbers-first README, and the seven questions every capstone gets asked in an interview.
 
-Pick at minimum **two** of these; each is a portfolio-defining project:
+**Capstone 1 is required and is not a fresh start:** it is `my-engine` ([`ENGINE.md`](ENGINE.md) M10), hardened to the [nano-vLLM brief's acceptance bar](phases/phase-10/03-capstone-nano-vllm.md). Add a second capstone only if you have time — one finished, honest capstone beats two half-done ones. The capstone is not done until your upstream fix is merged.
 
-1. **Build "nano-vLLM"**: a from-scratch (small, ~1-2k lines) continuous-batching LLM server with PagedAttention-style block-based KV-cache management, prefix caching, and streaming OpenAI-compatible API (`/v1/chat/completions`). Benchmark it against real vLLM on the same hardware/model and write up where you land and why (you won't match it — explaining *why* with specific missing optimizations is the point).
+1. **Build "nano-vLLM"** (= harden `my-engine`): a from-scratch (small, ~1-2k lines) continuous-batching LLM server with PagedAttention-style block-based KV-cache management, prefix caching, and streaming OpenAI-compatible API (`/v1/chat/completions`). Benchmark it against real vLLM on the same hardware/model and write up where you land and why (you won't match it — explaining *why* with specific missing optimizations is the point).
 2. **Multi-modal production pipeline**: a real end-to-end pipeline (e.g. speech-to-text → LLM → text-to-speech "voice assistant," or image upload → object detection → LLM captioning/moderation) deployed with Triton ensembles or Ray Serve deployment graphs, with full observability (Phase 7) and autoscaling (Phase 6/8).
 3. **Cost-optimization case study**: take an existing open model + realistic traffic pattern (synthetic but realistic, e.g. modeled on a chat product's diurnal QPS curve), and produce a full report optimizing $ cost per 1M tokens through quantization + batching + autoscaling + spot instances — with real before/after numbers on rented cloud GPUs. This is literally the job description of an "Inference Cost Optimization" role at any AI company right now.
 4. **Reproduce a paper's system, not just its numbers**: pick one of PagedAttention, Speculative Decoding, or DistServe and reimplement its core mechanism (simplified) against a real serving loop, with your own benchmark proving the claimed effect direction (even if not matching absolute numbers).
@@ -389,15 +407,20 @@ Pick at minimum **two** of these; each is a portfolio-defining project:
 6. *Site Reliability Engineering* (free, Google) — Phase 7
 
 ## Suggested cadence
-- Newbie, part-time (10-15hr/week): ~2-3 weeks per phase, Phases 0-4 ≈ 3 months, Phases 5-10 ≈ 4-5 months (Phase 9 "Beyond LLMs" can be compressed to ~1 week of reading/labs if your target job is LLM-serving-specific, or expanded to a full phase if you want general inference-engineering breadth). **~7-8 months to a genuinely top-1% practical skillset.**
+- Newbie, part-time (10-15hr/week): ~2-3 weeks per phase, Phases 0-4 ≈ 3 months, Phases 5-10 ≈ 4-5 months (Phase 9 "Beyond LLMs" is optional: skip or compress it to ~1 week of reading/labs if your target job is LLM-serving-specific, or expanded to a full phase if you want general inference-engineering breadth). **~7-8 months to a genuinely top-1% practical skillset.**
+- Every day, 20 minutes of [`READING-LOG.md`](READING-LOG.md) — consistency beats long sessions.
 - Do not rush Phases 2-4 — they are where the actual differentiation from "can call an API" engineers happens.
 
-## Run these two tracks in parallel with everything above
-1. **OSS contribution track** (start during Phase 5): docs fix → reproduce/triage a real perf bug with profiler evidence → add a benchmark/test → fix a small bug → implement a feature. A merged PR in vLLM/TGI/`llama.cpp` is the single most verifiable proof of top-1% skill. Step-by-step progression in [`resources/README.md`](resources/README.md).
+## Run these two tracks in parallel with everything above (plus the daily habits in [`HABITS.md`](HABITS.md))
+1. **OSS contribution track** (required; start during Phase 5): docs fix → reproduce/triage a real perf bug with profiler evidence → add a benchmark/test → fix a small bug → implement a feature. Gates: a PR or bug reproduction posted to exit Phase 5; **one merged substantive fix** before the capstone counts as done. A merged PR in vLLM/SGLang/`llama.cpp` is the single most verifiable proof of top-1% skill. Step-by-step progression in [`resources/README.md`](resources/README.md).
 2. **Staying-current track** (forever): watch releases of `vllm`/`sglang`/`TensorRT-LLM`/`llama.cpp`/`flash-attention`, follow MLSys/OSDI/SOSP/NSDI proceedings and GTC talks, and read issue trackers — not just docs. Curated list in [`resources/README.md`](resources/README.md).
 
 ## Track your progress
-- [`projects/README.md`](projects/README.md) — index of every small/large project above, with status.
+- [`ENGINE.md`](ENGINE.md) — the spine project: milestones M0-M10 on one model.
+- [`LAB-NOTEBOOK.md`](LAB-NOTEBOOK.md) — predictions, results, the graveyard of failed optimizations, the prediction scorecard, and your GPU bill.
+- [`READING-LOG.md`](READING-LOG.md) — daily source-reading order and log.
+- [`HABITS.md`](HABITS.md) — the 12 habits and the formulas for paper estimates.
+- [`projects/README.md`](projects/README.md) — spine milestones plus every small/large project above, with status.
 - [`labs/README.md`](labs/README.md) — bite-sized hands-on exercises (mostly "go read this exact file in this exact repo and answer this question") per phase.
 - [`playbooks/`](playbooks/) — reusable checklists (benchmarking, profiling, production readiness) you should apply to *every* project above, not just once.
 - [`GETTING-STARTED.md`](GETTING-STARTED.md) — prerequisites, GPU access plan, cost discipline, model-size guidance.
