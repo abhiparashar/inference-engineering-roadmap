@@ -99,6 +99,14 @@ Two conclusions most engineers reach only after being handed a non-LLM service:
 
 ---
 
+## Read alongside
+
+- [Performance Analysis and Tuning on Modern CPUs](https://github.com/dendibakh/perf-book) (Bakhvalov, free): "one level below" for CPU serving
+- `ggerganov/llama.cpp` README and GGUF docs
+- [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/): with lesson 9
+- *DLRM* (Meta): with lesson 2
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
+
 ## How to work through this phase
 
 1. **Read lesson 1 properly, even if you skim the rest.** The four-number classification is the transferable skill; the remaining lessons are instances of it. It is also the lesson that shows up in interviews as "how would you serve X?" for an X that isn't an LLM.

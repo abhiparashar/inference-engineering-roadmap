@@ -6,6 +6,14 @@ Everything here runs on a laptop (CPU or Apple Silicon) with GPT-2 124M. A Colab
 
 ---
 
+## Before you start: three rules
+
+1. **Predict first.** Little's Law and the queueing curves let you predict almost every number here. Write the prediction in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) *before* each run.
+2. **Failures are results.** A scheduler change that hurt p99 goes in the graveyard with the load level where it hurt.
+3. **The phase isn't done until the spine milestone is.** Projects 01/02 below are the practice reps. [M3](../../ENGINE.md#m3--serve-many-users-phase-3) is `my-engine` behind a streaming endpoint with naive / static / continuous scheduling, and a p50/p99 TTFT + TPOT table at three fixed loads.
+
+---
+
 ## Warm-up exercises (run them, write down the numbers)
 
 Each maps to one lesson. **Predict first, then measure, then explain the gap** — that third step is the whole exercise.

@@ -8,6 +8,14 @@ Keep the code, configs and numbers in `labs/phase6/`.
 
 ---
 
+## Before you start: three rules
+
+1. **Predict first.** All-reduce count and bytes, minimum GPUs for a model, cache-hit rate under each routing policy: write each in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) *before* running.
+2. **Failures are results.** A routing policy that lost to round-robin, or a TP degree that got slower, goes in the graveyard with the reason.
+3. **The phase isn't done until the spine milestone is.** [M6](../../ENGINE.md#m6--beyond-one-gpu-phase-6) is TP=2 inside `my-engine` with output matching TP=1, plus a prefix-aware router over two replicas, with a cache-hit-rate + TTFT table.
+
+---
+
 ## Warm-up exercises
 
 **Arithmetic and sizing** — do these before touching a GPU

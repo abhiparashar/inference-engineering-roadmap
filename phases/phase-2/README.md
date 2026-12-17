@@ -61,6 +61,16 @@ The tool that tells you which one you're in is the **roofline model** (lesson 5)
 
 ---
 
+## Read alongside
+
+- *Programming Massively Parallel Processors*: Ch. 1-6
+- [Making Deep Learning Go Brrrr](https://horace.io/brrr_intro.html) (Horace He): with lessons 5-6, read twice
+- [How to Scale Your Model, Part 1: Rooflines](https://jax-ml.github.io/scaling-book/roofline/): with lesson 5
+- [GPU Glossary](https://modal.com/gpu-glossary) (Modal): keep it open for every term
+- [How to Optimize a CUDA Matmul Kernel](https://siboehm.com/articles/22/CUDA-MMM) (Simon Boehm) and [Inside NVIDIA GPUs: matmul kernels](https://aleksagordic.com/blog/matmul) (Aleksa Gordić): with lessons 3, 7 and 11
+- [LLM Inference Performance Engineering: Best Practices](https://www.databricks.com/blog/llm-inference-performance-engineering-best-practices) (Databricks): where MBU comes from
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
+
 ## How to work through this phase
 
 1. **Do the arithmetic by hand.** Lessons 2, 4, and 5 are full of small calculations (bytes moved, FLOPs, intensity). Do them on paper before reading the answer. The whole skill of this phase is estimating a number *before* you measure, then explaining the gap.

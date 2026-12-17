@@ -2,6 +2,8 @@
 
 > **What you're building:** the whole delivery path for the server you wrote in Phases 3 and 7 — a small GPU-aware image, a digest-pinned artifact, a CI pipeline with smoke/quality/performance gates, a Kubernetes deployment that drains cleanly, and a rollback you have *timed with a stopwatch*. The acceptance test is not "it deploys." It is: **a deliberately regressed build is blocked by CI, a deliberately bad model is caught by the canary gate, and a rollback completes in under five minutes without a rebuild.**
 
+> **Spine connection — [M8](../../ENGINE.md#m8--ship-it-phase-8).** The server you ship here should be `my-engine`. The CI **smoke** step below uses `sshleifer/tiny-gpt2` so it starts in seconds, and that's fine for "does it boot". The **performance gate** must run the anchor model (Qwen3-0.6B), with thresholds taken from the noise band you measured across 3 runs, not guessed. Prove the gate works with a deliberately slowed commit, and log the run in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md).
+
 This is [Project 15](../../projects/README.md) and the Phase 8 exit artifact. Everything runs on a laptop with `kind` and a CPU model; a GPU makes the numbers real but changes none of the mechanics.
 
 ---

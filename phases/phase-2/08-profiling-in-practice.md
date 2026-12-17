@@ -190,7 +190,7 @@ MBU near 70-85% on decode means the kernels are fine and your remaining levers a
 
 ## Try it (Colab free tier)
 
-Profile a real model end to end and produce the deliverable table. Use any small HF causal LM (`gpt2`, `TinyLlama`, `Qwen2.5-0.5B`):
+Profile a real model end to end and produce the deliverable table. Use any small HF causal LM (`gpt2`, `TinyLlama`, or the anchor model `Qwen/Qwen3-0.6B`, which is the one M2 asks you to profile):
 
 ```python
 import torch, time

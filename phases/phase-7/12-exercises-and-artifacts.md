@@ -6,6 +6,14 @@ Everything here is doable on a laptop with a stub or a tiny CPU model. This is t
 
 ---
 
+## Before you start: three rules
+
+1. **Predict first.** Before each injected failure, write which alert should fire and how fast in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md). Before each cost calculation, write the $/1M tokens you expect.
+2. **Failures are results.** An alert that didn't fire, or fired on the wrong thing, is a graveyard entry. Update the notebook's GPU-bill table with this phase's spend.
+3. **The phase isn't done until the spine milestone is.** [M7](../../ENGINE.md#m7--know-the-bill-phase-7) is metrics and an SLO for `my-engine`, plus a dated cost table: `my-engine` vs vLLM vs a hosted API's price for Qwen3.
+
+---
+
 ## Warm-up exercises
 
 **Measurement and instrumentation** — do these first; the rest depend on them

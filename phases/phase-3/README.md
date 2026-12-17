@@ -17,7 +17,7 @@ This is the highest-leverage phase in the whole track for getting hired. Almost 
 
 ### About hardware
 
-Good news: this is the first phase you can do almost entirely on your laptop, **including the Apple Silicon path**. The scheduling logic, the queueing math, and the benchmark harness don't care what's behind them. Use a tiny model (GPT-2 124M, Qwen2.5-0.5B) on CPU/MPS, or even a `sleep()`-based fake model with a realistic cost function — the *shape* of the latency-vs-load curve is the lesson, not the tokens/sec.
+Good news: this is the first phase you can do almost entirely on your laptop, **including the Apple Silicon path**. The scheduling logic, the queueing math, and the benchmark harness don't care what's behind them. Use a tiny model (GPT-2 124M, or the anchor model Qwen3-0.6B) on CPU/MPS, or even a `sleep()`-based fake model with a realistic cost function — the *shape* of the latency-vs-load curve is the lesson, not the tokens/sec.
 
 Then re-run the same harness once on a Colab T4 to see real numbers. Keep both tables. "Here's the same benchmark on CPU and on a T4, and here's why the knee moved" is a better artifact than either alone.
 
@@ -63,6 +63,15 @@ And one discipline sits above all of it: **a serving number without a stated off
 | 10 | [Exercises & exit artifact](10-exercises-and-artifacts.md) | "Here is my committed server, harness, four-curve comparison, goodput plot and methodology section — including what my setup could not isolate." |
 
 ---
+
+## Read alongside
+
+- *Orca* (OSDI '22) and [How continuous batching enables 23x throughput](https://www.anyscale.com/blog/continuous-batching-llm-inference) (Anyscale): with lesson 4
+- *Performance Modeling and Design of Computer Systems* (Harchol-Balter): the single-server queueing chapters, with lesson 5
+- [Marc Brooker's blog](https://brooker.co.za/blog/): tail latency and queueing, with lessons 5-7
+- *Designing Data-Intensive Applications*: Ch. 8
+- [vLLM V1: A Major Upgrade to vLLM's Core Architecture](https://vllm.ai/blog/2025-01-27-v1-alpha-release): how a production scheduler was redesigned, after you've built your own
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
 
 ## How to work through this phase
 

@@ -2,6 +2,8 @@
 
 > **Goal:** turn the abstract systems ideas (syscalls, concurrency, async) into muscle memory by building a tiny HTTP server two ways — raw sockets, then FastAPI — and *seeing* exactly what the framework does for you.
 
+> **Spine connection — [M0](../../ENGINE.md#m0--serve-it-the-boring-way-phase-0-on-your-mac).** After this build, do M0: serve the anchor model, Qwen3-0.6B, with llama.cpp's `llama-server` and a plain `transformers` script, and stream from it with `curl`. Then compare: list what `llama-server` does that your raw-socket server doesn't (streaming, concurrency, request parsing, errors). Before you measure anything, write the tok/s you expect in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md).
+
 This is the Phase 0 build. It's small on purpose. The value isn't the code; it's that afterward you'll never again treat a web framework as magic — which matters because in Phase 3 you'll be *modifying* how a server batches and schedules requests.
 
 ---

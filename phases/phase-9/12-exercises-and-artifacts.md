@@ -6,6 +6,12 @@ Almost everything here runs on a laptop. A GPU makes three exercises real (hardw
 
 ---
 
+## Before you start
+
+This phase is **optional** (see the [Phase 9 README](README.md)). If you do it, the same rules apply: predict every number in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) before you run, and log failures in the graveyard. The optional spine milestone M9 is a CPU/GGUF run of the anchor model (Qwen3-0.6B) compared with your GPU numbers, predicted first from the CPU's memory bandwidth.
+
+---
+
 ## Warm-up exercises
 
 **Workload shapes**

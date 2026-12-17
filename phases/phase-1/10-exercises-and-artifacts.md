@@ -6,6 +6,14 @@ Phase 1 is the conceptual keystone of the whole roadmap. Everything after this (
 
 ---
 
+## Before you start: three rules
+
+1. **Predict first.** For every exercise that produces a number, write your estimate and prediction in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) *before* running. Afterwards, record how far off you were and why.
+2. **Failures are results.** A wrong transpose or a RoPE bug that took you a day is a graveyard entry. Write down what the symptom looked like, so you recognize it next time.
+3. **The phase isn't done until the spine milestone is.** The GPT-2 artifact below is the warm-up. The other half is [M1](../../ENGINE.md#m1--forward-pass-and-kv-cache-by-hand-phase-1): your Qwen3-0.6B forward pass + KV-cache, passing the token-for-token correctness gate, with a cache vs no-cache tok/s table next to your predictions.
+
+---
+
 ## Warm-up exercises (short, run them)
 
 Each maps to one lesson. Type the code, run it, write down what you saw.

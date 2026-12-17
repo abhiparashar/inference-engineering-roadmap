@@ -8,6 +8,14 @@ Everything below is doable on a free Colab T4. Don't wait for better hardware.
 
 ---
 
+## Before you start: three rules
+
+1. **Predict first.** Every exercise below produces a number. Write your estimate and prediction in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) *before* running, then the gap and the reason.
+2. **Failures are results.** A kernel that didn't beat PyTorch goes in the graveyard with the trace that explains why. Colab/rental time goes in the GPU-bill table.
+3. **The phase isn't done until the spine milestone is.** The artifacts below prove you can use the tools. [M2](../../ENGINE.md#m2--profile-it-on-a-real-gpu-phase-2) proves you used them on your own engine: a profiled decode step of `my-engine`, the bottleneck named with evidence, one kept win or one logged failure, and the SASS of the kernel you touched ([lesson 11](11-one-level-below.md)).
+
+---
+
 ## Warm-up exercises (short, run them)
 
 Each maps to one lesson. Type the code, run it, write down what you saw and whether it matched your prediction. **Predict before running** — a wrong prediction you then explain is worth ten right ones.

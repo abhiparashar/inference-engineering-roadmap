@@ -6,6 +6,14 @@ Most of this runs on a laptop. Only the quantization benchmark (Part B of [lesso
 
 ---
 
+## Before you start: three rules
+
+1. **Predict first.** Bytes saved, blocks that fit, expected speculative-decoding speedup: write each in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) *before* running.
+2. **Failures are results.** Optimizations in this phase often fail in ways that teach the most (dequant overhead, spec decode at high batch). Each one gets a graveyard line.
+3. **The phase isn't done until the spine milestone is.** [M4](../../ENGINE.md#m4--make-each-token-cheaper-phase-4) adds paged KV + prefix sharing, hand-written INT8, and speculative decoding to `my-engine`, and includes the **required paper reproduction**: a claim-vs-mine table for the speculative-decoding speedup on your hardware.
+
+---
+
 ## Warm-up exercises
 
 **Predict with arithmetic first, then measure, then explain the gap.** In this phase every technique has a closed-form prediction, so a missing prediction is a missing exercise.
@@ -62,9 +70,9 @@ Question 16 is the phase. A strong answer is ordered, quantified, and names what
 
 Produce **at least Option A**; A + B is the strongest pair in the roadmap.
 
-### Option A — Project 06: simplified PagedAttention (required)
+### Option A — Project 07: simplified PagedAttention (required)
 
-`projects/06-paged-attention/README.md` with:
+`projects/07-mini-paged-attention/README.md` with:
 
 - **`paged_kv.py`**: block pool, refcounts, block tables, content-addressed prefix cache, copy-on-write — and its **passing self-test output** for all four invariants.
 - **Integration** into your Phase-3 continuous-batching engine, with `pool_utilization`, `prefix_cache_hit_rate` and `cow_copies_total` exported in `/metrics`.
@@ -74,9 +82,9 @@ Produce **at least Option A**; A + B is the strongest pair in the roadmap.
 - **An honest costs section**: the gather overhead (or your paged attention step), CoW copies, and what your implementation does *not* handle (swapping, watermark, sliding-window blocks, kernel integration).
 - **A vLLM mapping table** and five specific things theirs does that yours doesn't.
 
-### Option B — Project 03: the quantization table (strongly recommended)
+### Option B — Project 06: the quantization table (strongly recommended)
 
-`projects/03-quantization-benchmark/README.md` with the six-column table from [lesson 9](09-build-paged-kv-and-quant-bench.md) Part B, two plots, and three paragraphs: predicted vs measured, where the win disappears at large batch, and what you'd ship given an SLO and a quality floor.
+`projects/06-quantization-shootout/README.md` with the six-column table from [lesson 9](09-build-paged-kv-and-quant-bench.md) Part B, two plots, and three paragraphs: predicted vs measured, where the win disappears at large batch, and what you'd ship given an SLO and a quality floor.
 
 ### Option C — Deep read (optional, cheap, high signal)
 

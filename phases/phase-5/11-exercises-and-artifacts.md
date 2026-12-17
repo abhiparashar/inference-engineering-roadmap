@@ -6,6 +6,14 @@ Most of this is laptop work: source reading, configs, Triton on CPU, Ray Serve o
 
 ---
 
+## Before you start: three rules
+
+1. **Predict first.** Before each engine comparison, write in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) which engine you expect to win, by how much, and why.
+2. **Failures are results.** A config that looked like a win until you leveled it is a graveyard entry. That's the most common trap in this phase.
+3. **The phase isn't done until the spine milestone and the OSS gate are.** [M5](../../ENGINE.md#m5--meet-the-masters-phase-5) is `my-engine` vs vLLM vs SGLang on one harness, with a gap-decomposition table. The **OSS gate** is a PR or minimal bug reproduction posted to vLLM, SGLang, llama.cpp or nano-vllm. How: [`CONTRIBUTING-UPSTREAM.md`](../../CONTRIBUTING-UPSTREAM.md).
+
+---
+
 ## Warm-up exercises
 
 Keep the code, configs and numbers in `labs/phase5/`.

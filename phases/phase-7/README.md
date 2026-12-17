@@ -81,6 +81,16 @@ Two things fall out of this picture that most engineers get backwards:
 
 ---
 
+## Read alongside
+
+- *Site Reliability Engineering* (Google, free): Ch. 4 (SLOs), Ch. 6 (monitoring)
+- *Systems Performance* (Gregg): the USE method
+- [Optimizing AI Inference at Character.AI](https://research.character.ai/optimizing-inference/): cost-first engineering, with lesson 9
+- [DeepSeek-V3/R1 Inference System Overview](https://github.com/deepseek-ai/open-infra-index/blob/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md): a real fleet's throughput and cost-vs-revenue numbers (habit 10)
+- [InferenceX](https://inferencex.semianalysis.com/) (SemiAnalysis): public cost-per-million-token benchmarks to compare your M7 table against
+- *AI Engineering* (Huyen): Ch. 9
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
+
 ## How to work through this phase
 
 1. **Instrument before you theorize.** Lessons 1-2 against your own Phase-3 server on day one. Every later lesson is a query over metrics you emitted yourself, and the exercises assume they exist.

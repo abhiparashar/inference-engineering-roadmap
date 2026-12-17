@@ -4,6 +4,8 @@
 
 Two deliverables, both of which run **entirely on a laptop** for the correctness and policy work. **Part A** is [project 11](../../projects/README.md) (small). **Part B** is [project 12](../../projects/README.md) (large) and is the **Phase 6 exit artifact**. A GPU is optional in both: it changes the numbers, not the code.
 
+> **Spine connection — [M6](../../ENGINE.md#m6--beyond-one-gpu-phase-6).** Part A shards toy layers. M6 applies the same column/row split to **your Qwen3 layers** inside `my-engine`. Qwen3 has 8 KV heads, so TP=2, 4 or 8 shards KV cleanly, and TP=16 would force the KV replication you'll see in experiment A6.1. Before running, predict the all-reduce count and bytes per decode token (Qwen3-8B: 2 × 36 = 72 all-reduces per token). Part B's real-replica run uses the anchor model too.
+
 Keep everything in `labs/phase6/`.
 
 ---
@@ -188,7 +190,7 @@ torchrun --nproc-per-node 4 tp_shard.py   # n_kv=2 < tp=4 -> replication path ex
 2. **Get the sharding wrong in the classic way.** Make `down_proj` column-parallel instead of row-parallel and observe garbage output with the *same* collective count. This is what a real TP bug looks like: no crash, wrong numbers.
 3. **Measure `α` in situ** (GPU, `nccl`): time 1,000 iterations of the `L`-layer loop, then subtract the same loop with `all_reduce` stubbed out. Divide by `2 × L × 1000` → your per-collective latency. Compare against the `all_reduce_perf` number from lesson 2. They should agree within ~2×; a bigger gap means launch overhead you'd fix with CUDA graphs ([Phase 2 lesson 6](../phase-2/06-overhead-bound-and-cuda-graphs.md)).
 4. **Sweep `T`** (token count) from 1 to 4096 and plot per-collective time. Find your own latency/bandwidth crossover and mark where decode (`T ≈ batch`) and prefill (`T ≈ prompt`) sit on it.
-5. **Optional, high value:** load a real small model's weights (e.g. `Qwen/Qwen2.5-0.5B`) into this structure and check that the sharded forward matches `transformers`' logits. That's the step from "toy" to "I can shard a real model."
+5. **Optional, high value:** load a real small model's weights (the anchor model, `Qwen/Qwen3-0.6B`) into this structure and check that the sharded forward matches `transformers`' logits. That's the step from "toy" to "I can shard a real model."
 
 ---
 
@@ -407,9 +409,9 @@ Predict every cell before running. The control workload must show **no** improve
 
 ```bash
 # two replicas, one GPU each (or two ports on one GPU with a small model)
-CUDA_VISIBLE_DEVICES=0 vllm serve Qwen/Qwen2.5-1.5B-Instruct --port 8001 \
+CUDA_VISIBLE_DEVICES=0 vllm serve Qwen/Qwen3-0.6B --port 8001 \
   --enable-prefix-caching --max-model-len 8192 &
-CUDA_VISIBLE_DEVICES=1 vllm serve Qwen/Qwen2.5-1.5B-Instruct --port 8002 \
+CUDA_VISIBLE_DEVICES=1 vllm serve Qwen/Qwen3-0.6B --port 8002 \
   --enable-prefix-caching --max-model-len 8192 &
 python router.py --replicas http://127.0.0.1:8001 http://127.0.0.1:8002 \
   --policy sticky --k 2 --eps 0.25 --port 8000

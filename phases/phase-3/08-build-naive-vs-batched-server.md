@@ -2,6 +2,10 @@
 
 > **You'll be able to say:** "I built one server with two endpoints over the same model code — a naive serial one and a dynamic-batched one — and load-tested both open-loop. The naive path saturated at ~2.5 req/s / 103 output tok/s; the batched path held 19.3 req/s of goodput and peaked at 786 tok/s, a **7.6× throughput and 9.9× goodput improvement on identical hardware**. Per-user TPOT got ~1.8× *worse* (8.8 → 16.3 ms) — exactly the trade lesson 5 predicts. And I can name the four bugs that bite everyone: blocking the event loop, left-padding position IDs, unbounded queues, and ignoring client cancellation."
 
+> **Spine connection — [M3](../../ENGINE.md#m3--serve-many-users-phase-3), part 1.** The numbers below are real but come from GPT-2 124M on a laptop. Keep them as a reference. Then do two runs of your own:
+> 1. **Same server, anchor model:** `MODEL=Qwen/Qwen3-0.6B` (needs `transformers` ≥ 4.51). Before running, predict in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) how the naive-vs-batched throughput ratio changes for a ~5× bigger model with GQA, and why.
+> 2. **Same design, your engine:** in `projects/00-my-engine/`, replace the `AutoModelForCausalLM` call with your M1 forward pass behind the same small interface: token ids + attention mask in, logits + updated KV-cache out. Your KV-cache holds 8 KV heads × 128 dims per layer, not GPT-2's 12 × 64, so re-derive the padding and position-id logic rather than copying it.
+
 This is the first lesson where you produce an artifact someone would hire you for. Everything before it was so that you'd know *what to measure*; everything after it (lesson 9, Phase 4, Phase 5) is a refinement of the loop you're about to write.
 
 **Scope discipline:** you are not writing vLLM. You are writing the smallest honest server that demonstrates the throughput/latency trade, with real measurements. The one below is ~200 lines, runs on a laptop CPU or MPS with GPT-2, and every number in this lesson came out of it.

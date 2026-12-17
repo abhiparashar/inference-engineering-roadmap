@@ -67,6 +67,15 @@ Quantization kernels (GPTQ/AWQ/bitsandbytes INT8) generally **require CUDA**. Pl
 
 ---
 
+## Read alongside
+
+- *Efficient Memory Management for LLM Serving with PagedAttention* (vLLM paper, SOSP '23): with lesson 5
+- [Fast and Expressive LLM Inference with RadixAttention and SGLang](https://lmsys.org/blog/2024-01-17-sglang/): with lesson 6
+- [*Fast Inference from Transformers via Speculative Decoding*](https://arxiv.org/abs/2211.17192) (Leviathan et al.): the paper whose claim you reproduce in M4
+- [Accelerating Generative AI with PyTorch II: GPT, Fast](https://pytorch.org/blog/accelerating-generative-ai-2/): compile, CUDA graphs, quantization and speculative decoding in one small codebase
+- [FlashAttention-3](https://tridao.me/blog/2024/flash3/) and [Mastering LLM Techniques: Inference Optimization](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/) (NVIDIA)
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
+
 ## How to work through this phase
 
 1. **Predict with arithmetic before every measurement.** Every technique here has a back-of-envelope model (bytes saved, blocks saved, acceptance rate). Write the prediction down, then measure. The gap is where the learning is — and "predicted 2.1×, measured 1.7×, here's the missing 20%" is the most credible sentence you can put in a portfolio.

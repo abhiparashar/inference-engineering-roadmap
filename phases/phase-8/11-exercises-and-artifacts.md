@@ -6,6 +6,14 @@ Almost everything here works on a laptop with `kind` and a CPU model. A GPU make
 
 ---
 
+## Before you start: three rules
+
+1. **Predict first.** Image size, cold-start time, rollback time: write each in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) *before* you measure it.
+2. **Failures are results.** A CI gate that let a regression through is a graveyard entry, with the threshold that was wrong and why.
+3. **The phase isn't done until the spine milestone is.** [M8](../../ENGINE.md#m8--ship-it-phase-8) is `my-engine` in a container with a CI benchmark gate whose thresholds come from your measured noise band, proven by turning CI red with a deliberately slowed commit.
+
+---
+
 ## Warm-up exercises
 
 **Containers**

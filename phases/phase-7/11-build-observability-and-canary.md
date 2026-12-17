@@ -2,12 +2,14 @@
 
 > **You'll be able to say:** "I instrumented a streaming inference server with Prometheus histograms and OpenTelemetry spans, stood up Prometheus + Grafana + Jaeger with Docker Compose, wrote recording rules and burn-rate alerts against a written SLO, and proved the alert fires and clears under injected latency. Then I built a shadow/canary proxy that mirrors real traffic to a second model version, discards its output, and emits an automated report comparing latency percentiles, throughput, output-length distribution, finish-reason mix and paired semantic similarity — with a promote/reject verdict computed against thresholds I declared in advance."
 
+> **Spine connection — [M7](../../ENGINE.md#m7--know-the-bill-phase-7).** Build the stack here against the stub, then point it at `my-engine`: export TTFT/TPOT histograms, queue depth, running batch size and KV-block usage from your engine, using the same metric names you'll compare against vLLM's `/metrics`. M7's cost table ($/1M tokens at your SLO, for `my-engine`, vLLM, and a hosted API's price for Qwen3, with the date) goes next to the dashboard. Its inputs come from [lesson 9](09-cost-per-million-tokens.md).
+
 This is the Phase 7 build. Two projects, sharing one stack:
 
 - **Part A (small, project 13)**: instrument + Prometheus + Grafana + Jaeger + alerts, proven with injected failures.
 - **Part B (large, project 14)**: a shadow/canary harness with an automated quality-and-latency diff report.
 
-Everything here runs on a **laptop with CPU-only models**. Use a tiny model (`gpt2`, `Qwen2.5-0.5B`, or the stub generator below) so the observability engineering — the actual subject — isn't gated on GPUs. Swap in a real vLLM backend later by changing one URL.
+Everything here runs on a **laptop with CPU-only models**. Use a tiny model (`gpt2`, the anchor model `Qwen3-0.6B`, or the stub generator below) so the observability engineering — the actual subject — isn't gated on GPUs. Swap in a real vLLM backend later by changing one URL.
 
 ---
 

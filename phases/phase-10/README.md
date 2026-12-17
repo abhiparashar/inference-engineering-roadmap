@@ -87,6 +87,14 @@ Two conclusions that decide whether this phase pays off:
 
 ---
 
+## Read alongside
+
+- [Inside vLLM: Anatomy of a High-Throughput LLM Inference System](https://vllm.ai/blog/anatomy-of-vllm): re-read it now and list every mechanism your `my-engine` lacks; that list frames your gap decomposition
+- [InferenceX](https://inferencex.semianalysis.com/) (SemiAnalysis): how a public benchmark reports cost and throughput, as a model for your write-up's tables
+- [Inference Engineering](https://www.baseten.co/inference-engineering/) (Kiely): the production chapter, before you write the "what it costs to run" section
+- Your own [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) graveyard: the best source for the "what didn't work" section
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
+
 ## How to work through this phase
 
 1. **Read lessons 1-2 before choosing.** Lesson 2 is the definition of "done"; picking a project without it produces a demo.

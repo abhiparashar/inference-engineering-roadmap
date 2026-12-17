@@ -6,6 +6,21 @@ This is the Phase 1 build ([project 03](../../projects/README.md)). Nothing inte
 
 **Rules:** you may use `numpy` for math, `transformers` **only** to download the pretrained weights, and `tiktoken` for the tokenizer. You may **not** use `torch.nn` layers, `model.generate()`, or any attention implementation you didn't write.
 
+> **Spine connection — [M1](../../ENGINE.md#m1--forward-pass-and-kv-cache-by-hand-phase-1).** GPT-2 is the **warm-up**: it's the simplest real transformer, and the numbers in this lesson come from it. Once it matches Hugging Face, port the same loop to the anchor model, **Qwen3-0.6B**, in `projects/00-my-engine/`. That port is milestone M1, and every later phase builds on it. What changes:
+>
+> | GPT-2 (this lesson) | Qwen3-0.6B (M1) | Gotcha |
+> |---|---|---|
+> | LayerNorm (mean, variance, bias) | RMSNorm (no mean, no bias), `eps = 1e-6` | Norm weights are named `input_layernorm` / `post_attention_layernorm` |
+> | Learned position embeddings (`wpe`) | RoPE, θ = 1,000,000, applied to q and k | Hugging Face rotates the **first half against the second half** of each head (`rotate_half`), not adjacent pairs. The wrong convention gives fluent-looking but different output. |
+> | 12 heads, each with its own K/V | GQA: 16 query heads share 8 KV heads, head_dim 128 | Repeat each KV head for 2 query heads before attention. Cache only the 8. |
+> | — | QK-norm: RMSNorm on each head's q and k, **before** RoPE | Weights `q_norm`, `k_norm`, shape `[128]` |
+> | GELU MLP, 2 matrices | SwiGLU: `down(silu(gate(x)) * up(x))`, 3 matrices | `gate_proj`, `up_proj` `[3072, 1024]`; `down_proj` `[1024, 3072]` |
+> | `Conv1D` weights stored `(in, out)`: `x @ W` | `nn.Linear` weights stored `(out, in)`: `x @ W.T` | e.g. `q_proj` is `[2048, 1024]` |
+> | `tiktoken` GPT-2 encoding | Hugging Face `tokenizer.json` (load with `tokenizers` or `AutoTokenizer`) | Use the chat template only when you need chat; raw text is fine for the correctness gate |
+> | One file of FP32 weights | One `model.safetensors`, BF16, 311 tensors | Config says embeddings are tied, yet the file also stores `lm_head.weight` (1.50 GB file vs the ~1.19 GB you'd estimate). Predict why, then check with `torch.equal`. |
+>
+> Same correctness gate as milestone 5 below: greedy tokens must match `transformers` (in FP32 exactly; in BF16, record where they first diverge). For checking, *not* copying, Raschka's [standalone Qwen3 notebook](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch05/11_qwen3) is a clean reference. In `my-engine` you may use PyTorch tensor ops, since M2 moves it onto a GPU.
+
 ---
 
 ## What you're building

@@ -80,6 +80,16 @@ Two things fall out of this picture, and they are the two most common mistakes e
 
 ---
 
+## Read alongside
+
+- [Inside vLLM: Anatomy of a High-Throughput LLM Inference System](https://vllm.ai/blog/anatomy-of-vllm) (Aleksa Gordić): with lesson 2 and your [reading log](../../READING-LOG.md)
+- vLLM's official [architecture overview](https://docs.vllm.ai/en/latest/design/arch_overview.html) and the [design docs](https://github.com/vllm-project/vllm/tree/main/docs/design)
+- [SGLang v0.4: Zero-Overhead Batch Scheduler, Cache-Aware Load Balancer](https://lmsys.org/blog/2024-12-04-sglang-v0-4/): with lesson 5
+- [Inference Engineering](https://www.baseten.co/inference-engineering/) (Kiely): the software and techniques chapters
+- *Designing Machine Learning Systems* (Huyen): Ch. 7
+- [`CONTRIBUTING-UPSTREAM.md`](../../CONTRIBUTING-UPSTREAM.md): before the OSS gate
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
+
 ## How to work through this phase
 
 1. **Read source with your Phase-4 code open in the other window.** The value of lesson 2 comes almost entirely from the moment you recognize your own block pool in someone else's production code — and see the eight things they handle that you didn't.

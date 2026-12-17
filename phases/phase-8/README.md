@@ -78,6 +78,14 @@ Two conclusions most engineers reach only after an incident:
 
 ---
 
+## Read alongside
+
+- [Inference Engineering, Chapter 7: Production](https://www.baseten.co/inference-engineering/book/07-production) (Kiely): containers, autoscaling, multi-cloud capacity, testing
+- *Designing Machine Learning Systems* (Huyen): Ch. 9-10
+- [Machine Learning Engineering Open Book](https://github.com/stas00/ml-engineering) (Bekman): the debugging and infrastructure chapters, as a reference
+- Kubernetes: [Schedule GPUs](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/)
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
+
 ## How to work through this phase
 
 1. **Fix the server before the YAML.** Graceful `SIGTERM` drain, warmup-gated readiness, progress-based liveness ([lesson 10](10-build-container-and-cicd-gate.md) step 1). Every deployment mechanic downstream assumes these exist, and no amount of Kubernetes configuration compensates for their absence.

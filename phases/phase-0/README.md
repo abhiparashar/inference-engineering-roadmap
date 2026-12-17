@@ -32,6 +32,14 @@ The single mental shift Phase 0 gives you: **stop thinking "the code runs" and s
 
 ---
 
+## Read alongside
+
+- *Computer Systems: A Programmer's Perspective*: Ch. 1, 6 (memory hierarchy), 9 (virtual memory, which later makes PagedAttention obvious)
+- *Designing Data-Intensive Applications*: Ch. 1-2
+- [Inference Engineering, Chapter 0: Inference](https://www.baseten.co/inference-engineering/book/00-inference): the three layers of an inference stack, from a team that runs one
+- [Julia Evans' blog](https://jvns.ca/): syscalls, networking, and debugging explained plainly
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
+
 ## How to work through this phase
 
 1. **Read a lesson (~20-30 min).** Don't highlight; instead, after each section, close your eyes and re-explain it out loud. If you can't, re-read that section.

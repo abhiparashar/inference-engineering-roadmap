@@ -2,13 +2,15 @@
 
 > **You'll be able to say:** "I implemented a real paged KV-cache — one preallocated tensor per layer, a free list with refcounts, per-sequence block tables, content-addressed automatic prefix caching, copy-on-write on divergence — and its self-test proves all four properties: block-table round-trip, 32/40 tokens reused from cache with **shared** physical blocks, a forked sequence diverging without corrupting its parent, and clean block reclamation. On 20 sequences it used 88 blocks where reserve-max used 160 (**82.2% vs 45.2% utilization**). Then I wired it into my Phase-3 engine and produced the quantization table: memory, TTFT, TPOT, throughput and perplexity for FP16 / INT8 / INT4."
 
+> **Spine connection — [M4](../../ENGINE.md#m4--make-each-token-cheaper-phase-4).** Part A's `paged_kv.py` is written generically. For M4, plug it into `my-engine` with Qwen3's shape: blocks of `[block_size, 8 KV heads, 128]` per layer, 28 layers for 0.6B. First predict how many 16-token blocks fit in your free GPU memory (16 tokens × 112 KiB). Part B uses the anchor family: `Qwen/Qwen3-8B` with its official `Qwen/Qwen3-8B-AWQ` and `Qwen/Qwen3-8B-FP8` checkpoints, or Qwen3-0.6B on a T4. M4 also asks for two things this lesson doesn't cover: **INT8 weight-only quantization written by hand** in your engine, and the **speculative-decoding paper reproduction** (Qwen3-0.6B drafting for a bigger Qwen3). Both are specified in [`ENGINE.md`](../../ENGINE.md#m4--make-each-token-cheaper-phase-4).
+
 Two deliverables, one lesson. **Part A** (paged KV) is the large project and the phase's exit artifact; it runs anywhere, including a laptop. **Part B** (quantization benchmark) needs a CUDA GPU but is mostly waiting for benchmarks to finish.
 
 ---
 
 ## Part A — `paged_kv.py`
 
-Save as `projects/06-paged-attention/paged_kv.py`. Pure PyTorch, no CUDA required, ~150 lines. Everything below is exactly the file whose self-test output appears afterwards.
+Save as `projects/07-mini-paged-attention/paged_kv.py`. Pure PyTorch, no CUDA required, ~150 lines. Everything below is exactly the file whose self-test output appears afterwards.
 
 ```python
 #!/usr/bin/env python3
@@ -239,17 +241,17 @@ Honest note on performance: `gather()` copies KV into contiguous tensors every s
 
 ---
 
-## Part B — the quantization table (Project 03)
+## Part B — the quantization table (Project 06)
 
 Needs CUDA. The engineering is small; the value is in the discipline of reporting all six columns.
 
 ```bash
 # FP16 baseline
-vllm serve meta-llama/Llama-3.2-1B-Instruct --port 8000 --max-model-len 4096
-# INT8 weights (bitsandbytes) / FP8 (H100+) / prequantized AWQ or GPTQ checkpoints
-vllm serve <awq-checkpoint>  --quantization awq  --port 8000
+vllm serve Qwen/Qwen3-8B --port 8000 --max-model-len 4096
+# INT8 weights (bitsandbytes) / FP8 (Ada/Hopper+) / prequantized AWQ or GPTQ checkpoints
+vllm serve Qwen/Qwen3-8B-AWQ --quantization awq --port 8000
 vllm serve <gptq-checkpoint> --quantization gptq --port 8000
-vllm serve meta-llama/Llama-3.2-1B-Instruct --quantization fp8 --kv-cache-dtype fp8 --port 8000
+vllm serve Qwen/Qwen3-8B-FP8 --kv-cache-dtype fp8 --port 8000
 
 # identical harness for every row (Phase 3 lesson 7)
 python bench.py --url http://127.0.0.1:8000/v1/completions \

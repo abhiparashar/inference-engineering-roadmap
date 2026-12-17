@@ -37,6 +37,15 @@ By the end you'll be able to draw the exact tensor shapes flowing through an att
 
 ---
 
+## Read alongside
+
+- [GPT in 60 Lines of NumPy](https://jaykmody.com/blog/gpt-from-scratch/) (Jay Mody): before lesson 9
+- *Build a Large Language Model (From Scratch)* (Raschka), Ch. 2-5, and its [Qwen3 from-scratch notebook](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch05/11_qwen3) to *check* your M1 against
+- [Transformer Inference Arithmetic](https://kipp.ly/transformer-inference-arithmetic/) (kipply): with lesson 8, for habit 5
+- [How to Scale Your Model, Part 7: All About Transformer Inference](https://jax-ml.github.io/scaling-book/inference/): the KV-cache and decode arithmetic, done rigorously
+- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/): with lessons 2-3
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
+
 ## How to work through this phase
 
 1. **Draw the shapes.** For lessons 2-5, keep a scratch page and write the shape of every tensor as it flows. If you can't write the shape, you don't understand the step yet. The Phase-1 self-check is literally "draw the shapes from memory."

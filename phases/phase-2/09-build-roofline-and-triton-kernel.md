@@ -4,6 +4,8 @@
 
 These are [project 04 (`04-roofline-profiling`)](../../projects/README.md) and [project 05 (`05-triton-fused-kernel`)](../../projects/README.md). A free Colab T4 is enough for both; the shapes of the curves are identical on an H100, only the axis labels move.
 
+> **Spine connection — [M2](../../ENGINE.md#m2--profile-it-on-a-real-gpu-phase-2).** These two projects teach the tools. M2 uses them on *your* engine: move `my-engine` (Qwen3-0.6B, FP16 on a T4) to the GPU, profile one decode step, and place it on the roofline you measure here. The extension at the end of this lesson, a fused **RMSNorm**, is the natural first kernel for M2, because Qwen3 runs 2 RMSNorms per layer plus QK-norm on every head. Drop it into your engine instead of an HF model, keep it only if it passes the [keep rule](../../HABITS.md#12-the-keep-rule-boring-wins), then read its SASS ([lesson 11](11-one-level-below.md)).
+
 **Rules:** every number you report must come from a run with warmup and `torch.cuda.synchronize()` ([lesson 6](06-overhead-bound-and-cuda-graphs.md)), every kernel you write must be checked against PyTorch for correctness *before* you time it, and every speedup must come with a predicted value from the byte arithmetic. A fast wrong kernel is worth nothing.
 
 ```

@@ -79,6 +79,15 @@ Two things fall out of this picture that most people get backwards:
 
 ---
 
+## Read alongside
+
+- [How to Scale Your Model, Part 3: Sharded Matrices](https://jax-ml.github.io/scaling-book/sharding/): the cleanest derivation of TP communication, with lessons 2-3
+- [The Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook) (Hugging Face): TP/PP/EP visually, with lessons 3-5
+- *Megatron-LM* (Shoeybi et al.): with lesson 3
+- [DistServe retrospective](https://hao-ai-lab.github.io/blogs/distserve-retro/) (Hao AI Lab): with lesson 6
+- [Deploying DeepSeek with PD Disaggregation and Large-Scale EP on 96 H100s](https://lmsys.org/blog/2025-05-05-large-scale-ep/) (SGLang team): with lessons 5-6
+- Full list, by milestone: [`resources/README.md`](../../resources/README.md)
+
 ## How to work through this phase
 
 1. **Do the arithmetic before you rent anything.** Lesson 1 is the load-bearing lesson: most "we need more GPUs" conclusions are wrong by a factor of two in either direction, and the fix is 10 minutes with a calculator, not a benchmark.

@@ -137,7 +137,7 @@ An algorithm that produces 4-bit weights is worthless without a kernel that read
 4. **Failure modes**: quantized models degrade unevenly — long-context recall, code, and non-English text go first. Include at least one long-context probe.
 5. **One table**, one row per config: `dtype | bits/weight | VRAM | TTFT p50 | TPOT p50 | tok/s @ load | ppl | task metric | $/1M`.
 
-That table *is* Project 03, and it is genuinely portfolio-grade because almost nobody publishes all six columns together.
+That table *is* Project 06, and it is genuinely portfolio-grade because almost nobody publishes all six columns together.
 
 ---
 

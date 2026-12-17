@@ -2,6 +2,8 @@
 
 > **You'll be able to say:** "I ran the same model on two engines with a **leveled** configuration — same context limit, same token budget, same prefix-caching and CUDA-graph settings, same dtype, same open-loop client — and reported TTFT/TPOT/throughput/memory with an explanation for every delta, including the ones that disappeared once I leveled the config. And I built a three-stage Triton ensemble with per-stage dynamic batching and a per-stage latency budget, then showed which stage was the bottleneck and what fixed it."
 
+> **Spine connection — [M5](../../ENGINE.md#m5--meet-the-masters-phase-5).** The commands below use the anchor model, Qwen3-0.6B, which fits on a T4. On a 24 GB+ GPU, rerun the matrix with `Qwen/Qwen3-8B`. For M5, add **`my-engine` as one more contender** behind the same `bench_openai.py`, then profile all of them and turn the differences into a gap-decomposition table. Before profiling, write down the three reasons you expect them to beat you, with a guessed % for each. The harness uses `/v1/completions` with forced output lengths, so Qwen3's default "thinking" output in chat mode doesn't affect the numbers. Disable it (`enable_thinking=False` in the chat template kwargs) if you test chat endpoints.
+
 Two deliverables. **Part A** is the phase exit artifact and needs a GPU for a few hours. **Part B** runs fine on a laptop with CPU models and is the more transferable skill outside LLM shops.
 
 ---
@@ -40,7 +42,7 @@ a shared-prefix workload knob, and a /metrics snapshot around each run.
 
 Usage:
   python bench_openai.py --url http://127.0.0.1:8000/v1/completions \
-      --model Qwen/Qwen2.5-1.5B-Instruct --qps 1 2 4 8 --duration 60 \
+      --model Qwen/Qwen3-0.6B --qps 1 2 4 8 --duration 60 \
       --prompt-tokens 512 --shared-prefix-tokens 1024 --max-tokens 64 128 256 \
       --metrics-url http://127.0.0.1:8000/metrics --tag vllm-baseline
 """
@@ -129,7 +131,7 @@ Three details that are the difference between a real result and a plausible-look
 
 ```bash
 # --- Engine A: vLLM ---------------------------------------------------------
-vllm serve Qwen/Qwen2.5-1.5B-Instruct \
+vllm serve Qwen/Qwen3-0.6B \
   --max-model-len 4096 --gpu-memory-utilization 0.85 \
   --max-num-batched-tokens 8192 --max-num-seqs 64 \
   --enable-prefix-caching --port 8000
@@ -138,14 +140,14 @@ vllm serve Qwen/Qwen2.5-1.5B-Instruct \
 # --- Engine B: TGI ----------------------------------------------------------
 docker run --gpus all --shm-size 1g -p 8080:80 \
   -v $PWD/data:/data ghcr.io/huggingface/text-generation-inference:latest \
-  --model-id Qwen/Qwen2.5-1.5B-Instruct \
+  --model-id Qwen/Qwen3-0.6B \
   --max-input-tokens 3968 --max-total-tokens 4096 \
   --max-batch-prefill-tokens 8192 --max-batch-total-tokens <MATCH_VLLM_POOL_TOKENS> \
   --max-concurrent-requests 64
 # TGI states the pool in tokens: set it to vLLM's reported KV cache size for axis 3
 
 # --- Optional Engine C: SGLang ---------------------------------------------
-python -m sglang.launch_server --model-path Qwen/Qwen2.5-1.5B-Instruct \
+python -m sglang.launch_server --model-path Qwen/Qwen3-0.6B \
   --context-length 4096 --mem-fraction-static 0.85 \
   --chunked-prefill-size 8192 --max-running-requests 64 --port 30000
 ```
@@ -171,7 +173,7 @@ done
 
 ```
 workload: shared-prefix chat (1024-token shared system prompt, 512-token tail, 64-256 out)
-model: Qwen2.5-1.5B-Instruct   GPU: <name>   date/commit: <engine versions>
+model: Qwen3-0.6B   GPU: <name>   date/commit: <engine versions>
 
 engine  cfg      qps   ttft_p50  ttft_p99  tpot_p50  itl_p99  out_tok/s  shed  KV pool  notes
 ─────────────────────────────────────────────────────────────────────────────────────────────

@@ -194,7 +194,7 @@ Anything not in this loop — block size, swap space, exotic compile flags — i
 ## Do this now (1-2 hours, GPU optional for the first two)
 
 1. `vllm serve --help > flags.txt`; for each flag you recognize, write the Phase 3/4 lesson it comes from. Count the fraction you can explain.
-2. On CPU or a small GPU, serve a tiny model (e.g. `Qwen/Qwen2.5-0.5B-Instruct`), then `curl localhost:8000/metrics` and match every `vllm:` metric to a mechanism.
+2. On CPU or a small GPU, serve a tiny model (e.g. the anchor model `Qwen/Qwen3-0.6B`), then `curl localhost:8000/metrics` and match every `vllm:` metric to a mechanism.
 3. With a GPU: run your Phase-3 harness at two loads, once with `--no-enable-prefix-caching` and once with it on, using a workload with a shared 1-2k system prompt. Report TTFT p50/p99 and hit rate. Predict the TTFT delta first from the shared fraction.
 4. Deliberately break it: set `--num-gpu-blocks-override` to something tiny and watch `num_preemptions` and TPOT. Seeing thrash once makes it recognizable forever.
 

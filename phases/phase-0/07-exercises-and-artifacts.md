@@ -6,6 +6,14 @@ Do the exercises to cement understanding; produce the exit artifact to close the
 
 ---
 
+## Before you start: three rules
+
+1. **Predict first.** For every exercise that produces a number, write your estimate and prediction in [`LAB-NOTEBOOK.md`](../../LAB-NOTEBOOK.md) *before* running. Afterwards, record how far off you were and why.
+2. **Failures are results.** Anything that surprised you or didn't work goes in the notebook, not in the trash.
+3. **The phase isn't done until the spine milestone is.** The exit artifact below is half of it. The other half is [M0](../../ENGINE.md#m0--serve-it-the-boring-way-phase-0-on-your-mac): Qwen3-0.6B served and streamed on your machine, with measured tok/s next to your bandwidth-ceiling estimate.
+
+---
+
 ## Warm-up exercises (short, run them)
 
 Each maps to one lesson. Type the code, run it, write down the number you saw.
