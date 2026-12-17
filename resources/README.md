@@ -14,6 +14,15 @@ Everything referenced across the roadmap, in one place, so you can use it as a r
 | Designing Machine Learning Systems | Chip Huyen | 5, 8 | Ch. 7 (deployment), 9-10 (infrastructure/MLOps) |
 | Systems Performance | Brendan Gregg | 7 | Methodology chapters (USE method); reference the rest |
 | Site Reliability Engineering (free online) | Google | 7 | Ch. 4 (SLOs), Ch. 6 (monitoring distributed systems) |
+| [Inference Engineering](https://www.baseten.co/inference-engineering/) (free to read online) | Philip Kiely (Baseten, 2026) | 0-8 | The closest thing to a textbook for this exact job: runtime, infrastructure, tooling, production. Read the chapter matching each phase. |
+| [How to Scale Your Model](https://jax-ml.github.io/scaling-book/) (free) | Austin, Douglas et al. (Google DeepMind) | 1, 2, 6 | Part 1 (rooflines) with Phase 2; Part 7 ([inference](https://jax-ml.github.io/scaling-book/inference)) and Part 8 (serving LLaMA) with Phases 4-6. The best "do the arithmetic first" training available. Written for TPUs; the math transfers. |
+| Build a Large Language Model (From Scratch) | Sebastian Raschka | 1 | Ch. 2-5 alongside Phase 1. Its companion repo has a [standalone Qwen3 from-scratch notebook](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch05/11_qwen3) (with and without KV-cache). Use it to *check* your M1, not to copy. |
+| AI Engineering | Chip Huyen (O'Reilly, 2025) | 4, 7 | Ch. 9 (inference optimization) for the product/cost view of Phases 4 and 7 |
+| Performance Modeling and Design of Computer Systems | Mor Harchol-Balter | 3 | Queueing theory done properly: M/M/1, M/G/1, why p99 explodes near saturation. Read the single-server queueing chapters during Phase 3. |
+| Computer Architecture: A Quantitative Approach | Hennessy & Patterson | 2 | The GPU and memory-hierarchy chapters. "One level below" for the hardware itself (habit 8). |
+| [Performance Analysis and Tuning on Modern CPUs](https://github.com/dendibakh/perf-book) (free) | Denis Bakhvalov | 9 | CPU-side "one level below": caches, SIMD, perf counters. For `llama.cpp`/CPU serving. |
+| [The Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook) (free) | Hugging Face | 6 | Training-focused, but the clearest visual explanation of TP/PP/EP and collectives |
+| [Machine Learning Engineering Open Book](https://github.com/stas00/ml-engineering) (free) | Stas Bekman | 5-8 | Field notes on GPUs, networking, storage, debugging hangs. A reference, not a cover-to-cover read. |
 
 ## Papers (roughly in reading order)
 
@@ -31,6 +40,47 @@ Everything referenced across the roadmap, in one place, so you can use it as a r
 | Splitwise (Microsoft, ISCA '24) | Phase-splitting LLM inference across hardware pools | 6 |
 | Mooncake (Moonshot AI) | KV-cache-centric disaggregated production architecture | 6 |
 | DLRM (Naumov et al., Meta) | Recommendation inference: embedding-dominated, not FLOP-dominated | 9 |
+
+## Must-read engineering posts, by milestone
+
+Specific posts, in the order you need them. Read each one *after* writing your own prediction for its topic in [`LAB-NOTEBOOK.md`](../LAB-NOTEBOOK.md). Then compare.
+
+| Post | Author / source | Milestone | Why |
+|---|---|---|---|
+| [GPT in 60 Lines of NumPy](https://jaykmody.com/blog/gpt-from-scratch/) | Jay Mody | M1 | The smallest complete forward pass. Warm-up before your Qwen3 one. |
+| [Transformer Inference Arithmetic](https://kipp.ly/transformer-inference-arithmetic/) | kipply | M0-M2 | The original "estimate it on paper" post: KV-cache size, memory-bound decode, latency from first principles. Habit 5 in one article. |
+| [LLM Inference Performance Engineering: Best Practices](https://www.databricks.com/blog/llm-inference-performance-engineering-best-practices) | Databricks | M2-M3 | Defines TTFT/TPOT/MBU the way the industry uses them |
+| [Making Deep Learning Go Brrrr From First Principles](https://horace.io/brrr_intro.html) | Horace He | M2 | Compute vs memory vs overhead. Read twice. |
+| [GPU Glossary](https://modal.com/gpu-glossary) | Modal | M2 | Every GPU term (SM, warp, PTX, SASS, tensor core) explained and cross-linked |
+| [How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance](https://siboehm.com/articles/22/CUDA-MMM) | Simon Boehm | M2 | A naive kernel improved step by step toward cuBLAS speed, each step explained in terms of memory traffic. The best "one level below" walkthrough. |
+| [Inside NVIDIA GPUs: Anatomy of high performance matmul kernels](https://aleksagordic.com/blog/matmul) | Aleksa Gordić | M2 | GPU architecture and PTX/SASS up to modern tensor-core pipelines. Pairs with [Phase 2 lesson 11](../phases/phase-2/11-one-level-below.md). |
+| [Accelerating Generative AI with PyTorch II: GPT, Fast](https://pytorch.org/blog/accelerating-generative-ai-2/) | PyTorch team | M2, M4 | `torch.compile` + CUDA graphs + INT8/INT4 + speculative decoding in under 1,000 lines. Shows exactly the boring wins of habit 12. |
+| [How continuous batching enables 23x throughput](https://www.anyscale.com/blog/continuous-batching-llm-inference) | Anyscale | M3 | The continuous-batching explainer |
+| [Fast and Expressive LLM Inference with RadixAttention and SGLang](https://lmsys.org/blog/2024-01-17-sglang/) | LMSYS / SGLang team | M4 | RadixAttention prefix reuse, explained by its authors |
+| [FlashAttention-3](https://tridao.me/blog/2024/flash3/) | Tri Dao et al. | M4 | How attention kernels use Hopper hardware (asynchrony, FP8) |
+| [Mastering LLM Techniques: Inference Optimization](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/) | NVIDIA | M4 | Survey of batching, paging, quantization, and speculative decoding from the hardware vendor's view |
+| [vLLM V1: A Major Upgrade to vLLM's Core Architecture](https://vllm.ai/blog/2025-01-27-v1-alpha-release) | vLLM team | M5 | Why vLLM was rewritten: lessons from V0 and the design of V1 |
+| [Inside vLLM: Anatomy of a High-Throughput LLM Inference System](https://vllm.ai/blog/anatomy-of-vllm) | Aleksa Gordić | M5 | A file-by-file walk through the V1 engine. Read it with your [reading log](../READING-LOG.md) open. |
+| [SGLang v0.4: Zero-Overhead Batch Scheduler, Cache-Aware Load Balancer](https://lmsys.org/blog/2024-12-04-sglang-v0-4/) | SGLang team | M5, M6 | Hiding CPU scheduling overhead behind GPU work, plus a prefix-aware router (your M6) |
+| [Defeating Nondeterminism in LLM Inference](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) | Horace He / Thinking Machines | M1, M5 | Why `temperature=0` still varies across batch sizes. Explains why your correctness gate might break. |
+| [DistServe retrospective](https://hao-ai-lab.github.io/blogs/distserve-retro/) | Hao AI Lab | M6 | Prefill/decode disaggregation, from the authors, after the industry adopted it |
+| [Deploying DeepSeek with PD Disaggregation and Large-Scale EP on 96 H100s](https://lmsys.org/blog/2025-05-05-large-scale-ep/) | SGLang team | M6 | Real large-scale serving: expert parallelism, disaggregation, measured |
+| [Optimizing AI Inference at Character.AI](https://research.character.ai/optimizing-inference/) | Character.AI | M7 | Serving cost cut through KV-cache design and INT8. Cost-first engineering. |
+| [DeepSeek-V3/R1 Inference System Overview](https://github.com/deepseek-ai/open-infra-index/blob/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md) | DeepSeek | M7 | A real production fleet's throughput, GPU count, and cost-vs-revenue numbers. "Sit with the people who pay the GPU bill" in document form (habit 10). |
+| [InferenceX (formerly InferenceMAX)](https://inferencex.semianalysis.com/) | SemiAnalysis | M5, M7 | Open, continuously re-run benchmark of vLLM/SGLang/TensorRT-LLM across GPUs, reported as cost per million tokens. Compare your M7 table against it. |
+
+## Engine design docs (official, kept current)
+
+Read these before the source files they describe. Each one is shorter than the code and written by the people who maintain it.
+- vLLM design docs: [architecture overview](https://docs.vllm.ai/en/latest/design/arch_overview.html), plus the pages on prefix caching, paged attention, CUDA graphs, `torch.compile`, metrics, and multiprocessing under [`docs/design/`](https://github.com/vllm-project/vllm/tree/main/docs/design)
+- vLLM [profiling guide](https://docs.vllm.ai/en/latest/contributing/profiling.html)
+- SGLang [learning materials](https://github.com/sgl-project/sgl-learning-materials) (slides and talks by the core team) and the [developer guide](https://docs.sglang.io/docs/developer_guide/contribution_guide)
+
+## Communities (where the experts answer questions)
+
+- [GPU MODE](https://github.com/gpu-mode/lectures): lecture series and Discord on GPU programming, kernels, and inference. The best place to learn habit 8 from practitioners.
+- [vLLM Slack](https://slack.vllm.ai): `#pr-reviews` and the topic channels
+- SGLang Slack: linked from SGLang's PR template and docs
 
 ## Engineering blogs worth reading regularly
 
@@ -98,9 +148,9 @@ Everything referenced across the roadmap, in one place, so you can use it as a r
 
 ## Your first OSS contribution (the real top-1% differentiator)
 
-Reading source code makes you good; contributing makes it verifiable. A merged PR in a serving framework is worth more than any certificate. Progression that actually works:
+Reading source code makes you good; contributing makes it verifiable. A merged PR in a serving framework is worth more than any certificate. **The full step-by-step guide for vLLM and SGLang (finding issues, dev setup, repro, root cause, tests, PR format, review) is [`CONTRIBUTING-UPSTREAM.md`](../CONTRIBUTING-UPSTREAM.md).** The progression that works:
 
-1. **Docs/typos/clarity fixes** in vLLM/TGI/llama.cpp — learn the contribution workflow (CLA, CI, review etiquette) with zero risk.
+1. **Learn the workflow on something real and small.** A docs fix that corrects behavior users actually hit, or a missing test. Not a lone typo: vLLM explicitly discourages one-off busywork PRs.
 2. **Reproduce and triage a bug**: pick an open performance/correctness issue, reproduce it locally, post a minimal reproduction with profiler evidence. Maintainers value this enormously and it's often the hardest part of the fix.
 3. **Add a benchmark or test** for an existing feature — low review risk, high learning, directly uses your [`playbooks/benchmarking.md`](../playbooks/benchmarking.md) skills.
 4. **Fix a small bug** you triaged in step 2.

@@ -29,7 +29,7 @@ Read these in order, starting with **Stage 1 during Phase 1-2**. Each row takes 
 
 ### Stage 2 — vLLM V1: one request, end to end (Phase 3-5)
 
-[`vllm-project/vllm`](https://github.com/vllm-project/vllm). Follow a single request through the system.
+[`vllm-project/vllm`](https://github.com/vllm-project/vllm). Follow a single request through the system. First session: read Aleksa Gordić's [Inside vLLM: Anatomy of a High-Throughput LLM Inference System](https://vllm.ai/blog/anatomy-of-vllm) and the official [architecture overview](https://docs.vllm.ai/en/latest/design/arch_overview.html) as your map. The design pages under `docs/design/` (prefix caching, CUDA graphs, metrics) are worth reading before their source files.
 
 | # | File | Question to answer |
 |---|---|---|
@@ -56,7 +56,7 @@ Read these in order, starting with **Stage 1 during Phase 1-2**. Each row takes 
 | 23 | SGLang `python/sglang/srt/managers/scheduler.py` | How does SGLang's scheduling policy differ from vLLM's? |
 | 24 | llama.cpp `ggml` CPU matmul for one quant type | What does a quantized dot product look like in SIMD? |
 
-After Stage 3, keep going with what's live: read one merged PR a day in vLLM or SGLang (filter by labels like `performance`). Reviews of real PRs show how maintainers think, and they lead straight into habit 11.
+After Stage 3, keep going with what's live: read one merged PR a day in vLLM or SGLang (filter by labels like `performance`). Reviews of real PRs show how maintainers think, and they lead straight into habit 11. The full contribution workflow is in [`CONTRIBUTING-UPSTREAM.md`](CONTRIBUTING-UPSTREAM.md).
 
 ## Log
 

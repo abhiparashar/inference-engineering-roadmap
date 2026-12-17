@@ -14,11 +14,12 @@ A practical, project-driven path from newbie → **top 1% inference engineer**: 
 4. **[`ROADMAP.md`](ROADMAP.md)** — the full 11-phase track: what to learn, read, and study for each milestone.
 5. **[`LAB-NOTEBOOK.md`](LAB-NOTEBOOK.md)** — predict → measure → explain, for every experiment. Includes the **graveyard** of failed optimizations and your GPU bill.
 6. **[`READING-LOG.md`](READING-LOG.md)** — 20 minutes a day of serving-engine source (nano-vllm → vLLM V1 → SGLang), in a fixed order, one log line per session.
-7. **[`projects/README.md`](projects/README.md)** — the spine milestones plus 21 practice projects mapped to phases. Nothing pre-built; you build them.
-8. **[`labs/README.md`](labs/README.md)** — bite-sized "read this exact file in this real repo and answer this" exercises per phase.
-9. **[`playbooks/`](playbooks/)** — reusable methodology: [benchmarking](playbooks/benchmarking.md), [profiling](playbooks/profiling.md), [production readiness](playbooks/production-readiness-checklist.md).
-10. **[`GLOSSARY.md`](GLOSSARY.md)** — every acronym in this repo (TTFT, TPOT, HBM, MIG, TP/PP, roofline...) in plain English.
-11. **[`resources/README.md`](resources/README.md)** — consolidated papers, books, engineering blogs, OSS repos, plus how to stay current and make your first OSS contribution.
+7. **[`CONTRIBUTING-UPSTREAM.md`](CONTRIBUTING-UPSTREAM.md)** — how to land real fixes in **vLLM and SGLang**: a map from what you built in `my-engine` to their source files, then finding issues, dev setup, repro, root cause, tests, PR format, and the review loop.
+8. **[`projects/README.md`](projects/README.md)** — the spine milestones plus 21 practice projects mapped to phases. Nothing pre-built; you build them.
+9. **[`labs/README.md`](labs/README.md)** — bite-sized "read this exact file in this real repo and answer this" exercises per phase.
+10. **[`playbooks/`](playbooks/)** — reusable methodology: [benchmarking](playbooks/benchmarking.md), [profiling](playbooks/profiling.md), [production readiness](playbooks/production-readiness-checklist.md).
+11. **[`GLOSSARY.md`](GLOSSARY.md)** — every acronym in this repo (TTFT, TPOT, HBM, MIG, TP/PP, roofline...) in plain English.
+12. **[`resources/README.md`](resources/README.md)** — books (incl. free online ones), papers, **must-read engineering posts mapped to each milestone**, official engine design docs, communities, and OSS repos to read.
 
 ## The 11 phases
 

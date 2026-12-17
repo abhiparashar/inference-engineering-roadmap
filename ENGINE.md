@@ -132,7 +132,7 @@ Three additions. Each one is a separate notebook entry with its own prediction.
 - **Predict before profiling:** write down the three reasons you expect them to be faster than `my-engine`, with a guessed % for each.
 - Profile all three and build a **gap decomposition** table: each cause, measured contribution, and whether you fix it in M10.
 - Read nano-vllm end to end, then the vLLM V1 path ([`READING-LOG.md`](READING-LOG.md)). You'll recognize every piece.
-- **OSS gate:** at least one PR or bug reproduction posted upstream ([`HABITS.md`](HABITS.md#11-one-real-fix-upstream)).
+- **OSS gate:** at least one PR or bug reproduction posted upstream. Use the concept → file map in [`CONTRIBUTING-UPSTREAM.md`](CONTRIBUTING-UPSTREAM.md#3-map-what-you-built--where-it-lives-upstream) to pick an issue in an area you built.
 
 ### M6 — Beyond one GPU (Phase 6)
 

@@ -16,9 +16,13 @@ Every term/acronym used in this repo, in plain English. Alphabetical.
 
 **Batching (static / dynamic / continuous)** — grouping requests to use the GPU efficiently. *Static*: fixed groups, wait for the slowest. *Dynamic*: wait a short window to accumulate a batch. *Continuous* (a.k.a. in-flight, iteration-level): swap finished sequences out and new requests in at every decode step — the modern standard (vLLM/TGI).
 
+**Bisect** — binary search over commits to find the one that introduced a bug (`git bisect`). vLLM publishes a wheel for every `main` commit, so you can bisect without compiling.
+
 **CUDA graph** — a captured, replayable sequence of GPU kernel launches. Eliminates per-launch CPU overhead; important for small-batch decode where launch overhead dominates.
 
 **DCGM (Data Center GPU Manager)** — NVIDIA's GPU telemetry system; its Prometheus exporter is the standard way GPU metrics reach dashboards in production fleets.
+
+**DCO / sign-off** — Developer Certificate of Origin: a `Signed-off-by:` line on each commit (`git commit -s`) certifying you may submit the code. vLLM requires it on every commit. See [`CONTRIBUTING-UPSTREAM.md`](CONTRIBUTING-UPSTREAM.md).
 
 **Decode** — the phase of LLM inference that generates output tokens one at a time. Memory-bandwidth-bound.
 
@@ -64,6 +68,8 @@ Every term/acronym used in this repo, in plain English. Alphabetical.
 
 **Pipeline parallelism (PP)** — split a model's *layers* across devices. Introduces idle "bubbles"; needs micro-batching to stay efficient.
 
+**pre-commit** — a tool that runs formatters and linters automatically before each `git commit`. Both vLLM and SGLang require it; install once with `pre-commit install`.
+
 **Prefill** — processing the input prompt (all tokens in parallel) before generation starts. Compute-bound. Determines TTFT.
 
 **Prefix caching / prefix sharing** — reusing KV-cache blocks across requests that share a prompt prefix (e.g. the same system prompt). Requires cache-aware ("sticky") routing to be effective across replicas.
@@ -77,6 +83,8 @@ Every term/acronym used in this repo, in plain English. Alphabetical.
 **Quantization** — representing weights/activations/KV-cache in fewer bits (INT8, INT4) to cut memory footprint and bandwidth pressure. The highest-leverage single optimization for memory-bound decode.
 
 **RAG (Retrieval-Augmented Generation)** — retrieve relevant documents, inject them into the prompt, then generate. Adds a retrieval latency line item before the model even starts.
+
+**RFC (Request for Comments)** — an issue proposing a design before any code is written. vLLM expects one for large architectural changes.
 
 **RMSNorm** — LayerNorm without the mean subtraction and bias: divide by the root-mean-square, multiply by a learned scale. Cheaper, and the standard in modern LLMs.
 

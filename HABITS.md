@@ -14,7 +14,7 @@ Advice from an inference engineer at a top tech company in Bangalore, shared on 
 | 8 | Learn the hardware one level below where you work | You work in PyTorch, so one level below is kernels, and below that PTX/SASS. Phase 2 lesson 11 covers this. | [`phases/phase-2/11-one-level-below.md`](phases/phase-2/11-one-level-below.md) |
 | 9 | Keep a log of every optimization that failed, and why | The **Graveyard** section of the notebook. You don't delete a failed experiment; you move it there. | [`LAB-NOTEBOOK.md`](LAB-NOTEBOOK.md#graveyard--optimizations-that-failed) |
 | 10 | Sit with the people who pay the GPU bill | Every entry has a **cost** field. M7 prices your engine in $/1M tokens and compares it with what hosted APIs charge. | [`ENGINE.md`](ENGINE.md) M7 |
-| 11 | Contribute one real fix to an open-source inference engine | Required gate: a PR opened during Phase 5, and one merged fix before you call the capstone done | [`resources/README.md`](resources/README.md#your-first-oss-contribution-the-real-top-1-differentiator) |
+| 11 | Contribute one real fix to an open-source inference engine | Required gate: a PR opened during Phase 5, and one merged fix before you call the capstone done | [`CONTRIBUTING-UPSTREAM.md`](CONTRIBUTING-UPSTREAM.md) |
 | 12 | Pick boring, measurable wins over clever ones | The **keep rule** (below) decides whether a change stays. Its order of attack puts cheap config wins before custom kernels. | Keep rule below |
 
 ---
@@ -89,7 +89,7 @@ While you're learning, the GPU bill is your own rental spend. Treat it like a pr
 
 ## 11. One real fix upstream
 
-Progression in [`resources/README.md`](resources/README.md#your-first-oss-contribution-the-real-top-1-differentiator). Gates:
+Step-by-step guide for vLLM and SGLang: [`CONTRIBUTING-UPSTREAM.md`](CONTRIBUTING-UPSTREAM.md). Gates:
 - **Phase 5 exit:** at least one PR or bug reproduction posted to vLLM, SGLang, llama.cpp, or nano-vllm.
 - **Before the capstone is done:** one merged fix with real substance, i.e. a bug or perf fix, not a typo.
 

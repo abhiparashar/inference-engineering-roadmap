@@ -239,7 +239,7 @@ Four things run in parallel with every phase and never stop:
 ### Build
 - **Small project**: Deploy the same model (e.g. Llama-3-8B or a smaller open model if GPU-constrained, e.g. Qwen2.5-1.5B) on **two different frameworks** (e.g. vLLM and TGI) locally or on a rented GPU (RunPod/Lambda/vast.ai), run the *identical* benchmark harness from Phase 3 against both, and produce a comparison report: throughput, TTFT, TPOT, memory usage, and ease of configuration.
 - **Spine milestone — [M5](ENGINE.md#m5--meet-the-masters-phase-5)**: serve the anchor model with vLLM and SGLang on the same harness as `my-engine`, then profile all three and decompose the gap into named, measured causes. Now read nano-vllm and vLLM V1 ([`READING-LOG.md`](READING-LOG.md)) — every file will answer a question you already had.
-- **OSS gate (required to exit this phase)**: post at least one PR or minimal bug reproduction with profiler evidence to vLLM, SGLang, llama.cpp, or nano-vllm. One merged substantive fix is required before the capstone counts as done ([`HABITS.md`](HABITS.md#11-one-real-fix-upstream)).
+- **OSS gate (required to exit this phase)**: post at least one PR or minimal bug reproduction with profiler evidence to vLLM, SGLang, llama.cpp, or nano-vllm. One merged substantive fix is required before the capstone counts as done. How: [`CONTRIBUTING-UPSTREAM.md`](CONTRIBUTING-UPSTREAM.md).
 - **Large project**: Stand up **Triton Inference Server** with an **ensemble pipeline**: a real multi-stage inference pipeline (e.g. audio → whisper transcription → LLM summarization → text-to-speech, or image preprocessing → classifier → postprocessing) as a single served ensemble with dynamic batching configured per stage. This mirrors real production pipelines (e.g. a content moderation pipeline: preprocessing → embedding model → classifier → policy layer) far more than a single-model demo does.
 
 ### Self-check
@@ -412,7 +412,7 @@ Four things run in parallel with every phase and never stop:
 - Do not rush Phases 2-4 — they are where the actual differentiation from "can call an API" engineers happens.
 
 ## Run these two tracks in parallel with everything above (plus the daily habits in [`HABITS.md`](HABITS.md))
-1. **OSS contribution track** (required; start during Phase 5): docs fix → reproduce/triage a real perf bug with profiler evidence → add a benchmark/test → fix a small bug → implement a feature. Gates: a PR or bug reproduction posted to exit Phase 5; **one merged substantive fix** before the capstone counts as done. A merged PR in vLLM/SGLang/`llama.cpp` is the single most verifiable proof of top-1% skill. Step-by-step progression in [`resources/README.md`](resources/README.md).
+1. **OSS contribution track** (required; start during Phase 5): a real docs fix or missing test → reproduce/triage a real perf bug with profiler evidence → add a benchmark/test → fix a small bug → implement a feature. Gates: a PR or bug reproduction posted to exit Phase 5; **one merged substantive fix** before the capstone counts as done. A merged PR in vLLM/SGLang/`llama.cpp` is the single most verifiable proof of top-1% skill. Step-by-step guide for vLLM and SGLang: [`CONTRIBUTING-UPSTREAM.md`](CONTRIBUTING-UPSTREAM.md).
 2. **Staying-current track** (forever): watch releases of `vllm`/`sglang`/`TensorRT-LLM`/`llama.cpp`/`flash-attention`, follow MLSys/OSDI/SOSP/NSDI proceedings and GTC talks, and read issue trackers — not just docs. Curated list in [`resources/README.md`](resources/README.md).
 
 ## Track your progress
@@ -420,6 +420,7 @@ Four things run in parallel with every phase and never stop:
 - [`LAB-NOTEBOOK.md`](LAB-NOTEBOOK.md) — predictions, results, the graveyard of failed optimizations, the prediction scorecard, and your GPU bill.
 - [`READING-LOG.md`](READING-LOG.md) — daily source-reading order and log.
 - [`HABITS.md`](HABITS.md) — the 12 habits and the formulas for paper estimates.
+- [`CONTRIBUTING-UPSTREAM.md`](CONTRIBUTING-UPSTREAM.md) — the vLLM/SGLang contribution guide and your contribution log.
 - [`projects/README.md`](projects/README.md) — spine milestones plus every small/large project above, with status.
 - [`labs/README.md`](labs/README.md) — bite-sized hands-on exercises (mostly "go read this exact file in this exact repo and answer this question") per phase.
 - [`playbooks/`](playbooks/) — reusable checklists (benchmarking, profiling, production readiness) you should apply to *every* project above, not just once.
